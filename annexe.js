@@ -34,7 +34,10 @@ const translations = {
             "duration-4h": "4 h",
             "group-2": "Groupe de 2",
             "group-3": "Groupe de 3",
-            "side-project": "Projet Perso"
+            "side-project": "Projet Perso",
+            "duration-4w": "4 semaines",
+            "duration-3w": "3 semaines",
+            solo: "Projet solo"
         },
         canon: {
             pageTitle: "Détails du Projet | Canon",
@@ -113,18 +116,6 @@ const translations = {
             plannedAdditionsText:
                 "- Dérivation de l'approche géométrique<br>\n- Étapes de détection et de résolution de collision<br>\n- Comparaison entre représentation visuelle et modèle mathématique<br>\n- Extraits de code si pertinents"
         },
-        "procedural-generation": {
-            pageTitle: "Détails du Projet | Génération procédurale",
-            title: "Génération procédurale de terrain",
-            summaryText:
-                "Prototype court autour de la génération procédurale de terrain dans Unity.",
-            overviewText:
-                "La page détaillée est maintenant structurée pour accueillir l'explication du procédé, des paramètres et du rendu obtenu.",
-            keyPointsText:
-                "- Prototype rapide<br>\n- Développé sous Unity<br>\n- Projet centré sur le terrain procédural<br>\n- Logo et visuel déjà disponibles",
-            plannedAdditionsText:
-                "- Méthode de génération utilisée<br>\n- Paramètres et contrôles disponibles<br>\n- Limites du prototype<br>\n- Améliorations possibles"
-        },
         "solar-system": {
             pageTitle: "Détails du Projet | Système solaire",
             title: "Simulation de système solaire",
@@ -150,18 +141,6 @@ const translations = {
             plannedAdditionsText:
                 "- Détail complet des hypothèses de modélisation<br>\n- Ajustements de temps et d'échelle selon les besoins<br>\n- Éventuels détails supplémentaires sur le travail d'équipe"
         },
-        "tower-defense": {
-            pageTitle: "Détails du Projet | Tower Defense",
-            title: "Tower Defense",
-            summaryText:
-                "Projet C++ / Raylib réalisé en 2 semaines avec éditeur de carte personnalisé.",
-            overviewText:
-                "La page détaillée est maintenant prête à être enrichie avec le fonctionnement du jeu, l'éditeur de carte et l'organisation du projet en petit groupe.",
-            keyPointsText:
-                "- Développé en C++ avec Raylib<br>\n- Réalisé en 2 semaines<br>\n- Groupe de 2<br>\n- Présence d'un éditeur de carte",
-            plannedAdditionsText:
-                "- Boucle de jeu et systèmes principaux<br>\n- Fonctionnement de l'éditeur de carte<br>\n- Architecture du projet<br>\n- Captures et démonstration si disponibles"
-        }
     },
     en: {
         common: {
@@ -198,7 +177,11 @@ const translations = {
             "duration-4h": "4 hours",
             "group-2": "Team of 2",
             "group-3": "Team of 3",
-            "side-project": "Side Project"
+            "side-project": "Side Project",
+            "duration-4w": "4 weeks",
+            "duration-3w": "3 weeks",
+            solo: "Solo project",
+            aiBadge: "AI"
         },
         canon: {
             pageTitle: "Project Details | Cannon",
@@ -277,18 +260,6 @@ const translations = {
             plannedAdditionsText:
                 "- Derivation of the geometric approach<br>\n- Collision detection and resolution steps<br>\n- Comparison between visual representation and the mathematical model<br>\n- Code excerpts when relevant"
         },
-        "procedural-generation": {
-            pageTitle: "Project Details | Procedural Generation",
-            title: "Procedural Terrain Generation",
-            summaryText:
-                "Short prototype focused on procedural terrain generation in Unity.",
-            overviewText:
-                "The detailed page is now structured to host the explanation of the generation method, the parameters, and the resulting visual output.",
-            keyPointsText:
-                "- Fast prototype<br>\n- Developed in Unity<br>\n- Project centered on procedural terrain<br>\n- Logo and visual already available",
-            plannedAdditionsText:
-                "- Generation method used<br>\n- Parameters and controls available<br>\n- Prototype limits<br>\n- Possible improvements"
-        },
         "solar-system": {
             pageTitle: "Project Details | Solar System",
             title: "Solar System Simulation",
@@ -314,17 +285,25 @@ const translations = {
             plannedAdditionsText:
                 "- Full modeling assumptions<br>\n- Time and scale adjustments where needed<br>\n- Additional details on the team work if useful"
         },
-        "tower-defense": {
-            pageTitle: "Project Details | Tower Defense",
-            title: "Tower Defense",
-            summaryText:
-                "C++ / Raylib project built in 2 weeks with a custom map editor.",
-            overviewText:
-                "The detailed page is now ready to be expanded with the gameplay systems, the map editor, and the project organization in a small team.",
-            keyPointsText:
-                "- Developed in C++ with Raylib<br>\n- Built in 2 weeks<br>\n- Team of 2<br>\n- Includes a custom map editor",
-            plannedAdditionsText:
-                "- Core loop and main systems<br>\n- How the map editor works<br>\n- Project architecture<br>\n- Screenshots and demo if available"
+        "wave-sim": {
+            pageTitle: "Project Details | Wave Simulation",
+            title: "Wave simulation in Unreal Engine",
+            summaryText: "A C++ and HLSL plugin that computes the waves of a beach in real time on the GPU, taking the depth of the terrain into account.",
+            overviewText: "WaveSim is the simulation part of Hofund, a tech art project made in Unreal Engine 5.7 by a team of Game Art and Game Programming students. The plugin provides the motion of the water; the team's materials, foam and splashes give it its final look.",
+            mainAlt: "Simulated waves reaching the beach",
+            roleTitle: "My role: the WaveSim plugin",
+            roleList: "<li><strong>Compute shader</strong>: computing the waves in HLSL, on the GPU.</li><li><strong>Unreal integration</strong>: a global shader dispatched through the Render Dependency Graph, from an actor placed in the level.</li><li><strong>Artist-side settings</strong>: direction, wavelength and steepness of each wave in a Data Asset.</li><li><strong>Debug tools</strong>: displaying the computed points and normals in the scene.</li>",
+            editorAlt: "The wave simulator and its textures in the Unreal editor",
+            gerstnerTitle: "Gerstner waves",
+            gerstnerText: "A simple sine wave only moves the surface up and down. A Gerstner wave also moves each point horizontally, which sharpens the crests and flattens the troughs. The shader sums several waves, each with its direction \\( D \\), wavelength \\( \\lambda \\) and steepness \\( Q \\).",
+            depthTitle: "Waves that feel the bottom",
+            depthText1: "Near the shore, a wave keeps its frequency but slows down: its wavelength shrinks. The shader reads the depth \\( h \\) from the landscape heightmap and derives a local wavenumber from it.",
+            depthText2: "Applying this number directly would break the continuity of the waves, because the depth changes from one point to the next. The phase is therefore accumulated along the direction of the wave, in 100 steps, instead of being computed from the position alone.",
+            pipelineTitle: "From the shader to the water material",
+            pipelineList: "<li>Each frame, the actor sends the waves, the time and the heightmap to the compute shader.</li><li>The shader writes two textures: displacement (with the depth in the alpha channel) and normals.</li><li>The water material reads them to deform the surface, using the position and size of the area sent by the plugin.</li><li>A second plugin of the project, BuoyancySim, reads the displacement texture to make objects float.</li>",
+            timeText: "The simulation relies on the server's time, so that every player can compute the same waves at the same moment.",
+            limitsTitle: "Limits and next steps",
+            limitsText: "Waves bunch up near the shore but do not change direction: the phase only follows each wave's initial direction, so there is no real refraction. Breaking waves are not simulated either. The phase accumulation is also the most expensive part of the shader, since it is redone for every pixel and every wave."
         }
     }
 };
@@ -418,7 +397,10 @@ const applyTranslations = () => {
 
     // Les formules MathJax injectées via innerHTML doivent être recomposées
     if (window.MathJax && typeof window.MathJax.typesetPromise === "function") {
-        window.MathJax.typesetPromise().catch(() => {});
+        // Uniquement les textes traduits : recomposer toute la page afficherait
+        // en double les équations déjà rendues
+        const translated = Array.from(document.querySelectorAll("[data-i18n], [data-i18n-html]"));
+        window.MathJax.typesetPromise(translated).catch(() => {});
     }
 
     if (langToggle) {
@@ -443,3 +425,37 @@ if (langToggle) {
 }
 
 applyTranslations();
+
+// RPG/classic theme switch shared by all project detail pages.
+(() => {
+    const key = "portfolioTheme";
+    let mode = "rpg";
+    try {
+        mode = localStorage.getItem(key) === "classic" ? "classic" : "rpg";
+    } catch (error) {
+        // Keep the RPG presentation as the default when storage is unavailable.
+    }
+    const detailNav = document.querySelector(".detail-nav");
+    if (detailNav && !document.querySelector("[data-style-mode-toggle]")) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "style-mode-toggle style-mode-toggle-floating";
+        button.dataset.styleModeToggle = "";
+        document.body.append(button);
+    }
+    const updateTheme = () => {
+        document.body.classList.toggle("rpg-mode", mode === "rpg");
+        document.querySelectorAll("[data-style-mode-toggle]").forEach((button) => {
+            button.textContent = mode === "rpg" ? "Mode classique" : "Mode RPG";
+            button.setAttribute("aria-pressed", String(mode === "rpg"));
+        });
+    };
+    document.querySelectorAll("[data-style-mode-toggle]").forEach((button) => {
+        button.addEventListener("click", () => {
+            mode = mode === "rpg" ? "classic" : "rpg";
+            try { localStorage.setItem(key, mode); } catch (error) { /* Optional preference. */ }
+            updateTheme();
+        });
+    });
+    updateTheme();
+})();

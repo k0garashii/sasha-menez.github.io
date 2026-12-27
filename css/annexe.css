@@ -26,6 +26,8 @@
    Couleurs, hauteur du header, "safe area" pour mobile (encoche),
    reset des marges/paddings, comportement du scroll.
    ------------------------------------------------------------ */
+@import url("rpg.css");
+
 :root {
     --bg-color: #0f172a;
     --card-bg: #1e293b;
@@ -581,6 +583,37 @@ mjx-container {
 
 .text-top-img-bottom .media .rendered-img {
     aspect-ratio: 4 / 3;
+}
+
+/* Variante pour une capture 16/9 : évite les bandes vides du cadre 4/3 */
+.text-top-img-bottom .media .rendered-img.rendered-img-wide {
+    aspect-ratio: 16 / 9;
+}
+
+/* Section de texte seul présentée en carte, comme les blocs texte/image
+   (le mode RPG garde son propre cadre, voir rpg.css) */
+.detail-panel {
+    padding: 30px;
+    background: var(--card-bg);
+    border-radius: 12px;
+    border: 1px solid rgba(56, 189, 248, 0.2);
+}
+
+.detail-panel h2 {
+    color: var(--accent-color);
+    margin-bottom: 10px;
+}
+
+.detail-panel h3 {
+    margin: 24px 0 8px;
+}
+
+.detail-panel .equation + h2 {
+    margin-top: 28px;
+}
+
+.detail-panel .detail-list + p {
+    margin-top: 18px;
 }
 
 /* Image en haut, texte en dessous (1 colonne, inverse de la précédente) */
@@ -2065,7 +2098,8 @@ body[data-page="engine"] .detail-container {
     .text-left-img-right, 
     .text-right-img-left, 
     .text-top-img-bottom, 
-    .img-top-text-bottom {
+    .img-top-text-bottom,
+    .detail-panel {
         padding: 15px;
         gap: 15px;
     }

@@ -40,16 +40,12 @@ const translations = {
         "group-3": "Groupe de 3",
         "p1-title": "Action 2.5D",
         "p1-desc": "Jeu inter-cursus (sound design, game programming, game design) développé sur Unity en 2.5D.",
-        "p2-title": "Tower Defense",
-        "p2-desc": "Création d'un tower defense en 2 semaines avec éditeur de carte personnalisé.",
         "p3-title": "Simulation d'un tir de canon en 2D",
         "p3-desc": "Simulation de trajectoire d'un tir de canon et d'un impact sur un pendule, résultant en un mouvement oscillatoire.",
         "p4-title": "Rubik's Cube",
         "p4-desc": "Reproduction d'un Rubik's Cube et de ses mouvements à l'aide de quaternions entièrement recodés.",
         "p5-title": "Collisions 3D dynamiques",
         "p5-desc": "Recoder les collisions 3D entre une sphère en mouvement et un cube fixe à l'aide des sommes de Minkowski.",
-        "p6-title": "Génération procédurale de terrain",
-        "p6-desc": "Prototype court de génération procédurale de terrain sous Unity.",
         "p7-title": "Système solaire",
         "p7-desc": "Reproduction du système solaire avec champs gravitationnels et algorithme de Verlet.",
         "p8-title": "Simulation d'une tornade dans un environnement 3D",
@@ -61,6 +57,15 @@ const translations = {
         "p11-title": "Création d'un moteur de jeu",
         "p11-desc": "Recréer les fonctionnalités d'un moteur de jeu style Unity / Unreal dans le but de créer un jeu de voiture.",
         "duration-10w": "10 semaines",
+        "duration-4w": "4 semaines",
+        "duration-3w": "3 semaines",
+        "p17-title": "Simulation de vagues",
+        "p17-desc": "Des vagues de Gerstner sur GPU, qui réagissent à la profondeur.",
+        "duration-4h": "4 h",
+        "physics": "Physique",
+        "ai-badge": "IA",
+        "solo": "Projet solo",
+        "cross-curriculum": "Inter-cursus",
         "featured-label": "Projet phare",
         "featured-desc": "Un moteur de jeu 3D en C++ développé à trois, avec son éditeur, son rendu, sa physique et son scripting, éprouvé par une démo de course jouable.",
         "featured-point-1": "Physique de véhicule construite sur Jolt",
@@ -108,16 +113,12 @@ const translations = {
         "group-3": "Team of 3",
         "p1-title": "2.5D Action",
         "p1-desc": "Cross-curriculum project (sound design, game programming, game design) developed in Unity 2.5D.",
-        "p2-title": "Tower Defense",
-        "p2-desc": "Built in 2 weeks with a custom map editor using C++ and Raylib.",
         "p3-title": "2D Cannon Simulation",
         "p3-desc": "Trajectory simulation of a cannon shot and impact on a pendulum, resulting in oscillatory motion.",
         "p4-title": "Rubik's Cube",
         "p4-desc": "Reproduction of a Rubik's Cube and its movements using fully re-coded quaternions.",
         "p5-title": "Dynamic 3D Collisions",
         "p5-desc": "Rebuild 3D collisions between a moving sphere and a fixed cube using Minkowski sums.",
-        "p6-title": "Procedural Terrain Generation",
-        "p6-desc": "Short Unity prototype for procedural terrain generation.",
         "p7-title": "Solar System",
         "p7-desc": "Reproduction of the solar system using gravitational fields and the Verlet algorithm.",
         "p8-title": "3D Tornado Simulation",
@@ -129,6 +130,15 @@ const translations = {
         "p11-title": "Game Engine Creation",
         "p11-desc": "Rebuilding the features of a Unity / Unreal-style game engine in order to make a car game.",
         "duration-10w": "10 weeks",
+        "duration-4w": "4 weeks",
+        "duration-3w": "3 weeks",
+        "p17-title": "Wave Simulation",
+        "p17-desc": "Gerstner waves computed on the GPU that react to the depth of the terrain.",
+        "duration-4h": "4 h",
+        "physics": "Physics",
+        "ai-badge": "AI",
+        "solo": "Solo project",
+        "cross-curriculum": "Cross-curriculum",
         "featured-label": "Featured project",
         "featured-desc": "A 3D game engine in C++ built by a team of three, with its own editor, rendering, physics and scripting, proven by a playable racing demo.",
         "featured-point-1": "Vehicle physics built on Jolt",
@@ -240,3 +250,69 @@ if (filterSelect) {
 }
 
 updateLanguage();
+
+// RPG/classic theme switch. The original stylesheets remain untouched.
+(() => {
+    const key = "portfolioTheme";
+    let mode = "rpg";
+    try {
+        mode = localStorage.getItem(key) === "classic" ? "classic" : "rpg";
+    } catch (error) {
+        // Keep the RPG presentation as the default when storage is unavailable.
+    }
+
+    if (!document.querySelector("[data-style-mode-toggle]")) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "style-mode-toggle style-mode-toggle-floating";
+        button.dataset.styleModeToggle = "";
+        document.body.append(button);
+    }
+    const updateTheme = () => {
+        document.body.classList.toggle("rpg-mode", mode === "rpg");
+        document.querySelectorAll("[data-style-mode-toggle]").forEach((button) => {
+            button.textContent = mode === "rpg" ? "Mode classique" : "Mode RPG";
+            button.setAttribute("aria-pressed", String(mode === "rpg"));
+        });
+    };
+
+    document.querySelectorAll(".project-card").forEach((card) => {
+        const link = card.querySelector(".project-card-link");
+        const image = link?.querySelector(":scope > img");
+        const content = link?.querySelector(":scope > .project-content");
+        if (!link || !image || !content || link.querySelector(".project-card-inner")) return;
+
+        const inner = document.createElement("span");
+        const front = document.createElement("span");
+        const back = document.createElement("span");
+        inner.className = "project-card-inner";
+        front.className = "project-card-front";
+        back.className = "project-card-back";
+        link.insertBefore(inner, image);
+        inner.append(front, back);
+        front.append(image);
+        const event = document.createElement("div");
+        event.className = "card-event-window";
+        event.innerHTML = '<span class="event-kicker">QUÊTE DE PROJET</span><span class="event-title">DOSSIER DÉBLOQUÉ</span>';
+        const meta = [...content.querySelectorAll(".badge")];
+        const difficulty = Math.max(1, Math.min(5, meta.filter((badge) => !/groupe|semaine|h$|solo|perso|inter-cursus/i.test(badge.textContent)).length));
+        const rating = document.createElement("div");
+        rating.className = "project-difficulty";
+        rating.setAttribute("aria-label", `Difficulté : ${difficulty} sur 5`);
+        rating.innerHTML = `<span>DIFFICULTÉ</span><strong>${"★".repeat(difficulty)}<i>${"★".repeat(5 - difficulty)}</i></strong>`;
+        const reward = document.createElement("div");
+        reward.className = "project-reward";
+        reward.innerHTML = `<span>RÉCOMPENSE</span><strong>+ ${500 + difficulty * 500} XP</strong>`;
+        back.append(event);
+        back.append(content, rating, reward);
+    });
+
+    document.querySelectorAll("[data-style-mode-toggle]").forEach((button) => {
+        button.addEventListener("click", () => {
+            mode = mode === "rpg" ? "classic" : "rpg";
+            try { localStorage.setItem(key, mode); } catch (error) { /* Optional preference. */ }
+            updateTheme();
+        });
+    });
+    updateTheme();
+})();
