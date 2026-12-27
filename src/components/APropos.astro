@@ -1,0 +1,35 @@
+---
+import { getCollection, render } from "astro:content";
+import Page from "../layouts/Page.astro";
+import { ADRESSES, type Langue } from "../i18n";
+
+const { langue } = Astro.props as { langue: Langue };
+const dossier = langue === "fr" ? "fr/a-propos/" : "en/about/";
+// Une section en brouillon n'apparaît pas tant que Sasha ne l'a pas écrite.
+const entrees = (await getCollection("pages", (p) => p.id.startsWith(dossier) && !p.data.brouillon)).sort(
+  (a, b) => a.data.ordre! - b.data.ordre!,
+);
+const sections = await Promise.all(entrees.map(async (p) => ({ ...p.data, ...(await render(p)) })));
+const titre = sections[0].titrePage!;
+---
+
+<Page
+  langue={langue}
+  titre={`${titre} | Sasha Menez`}
+  autreAdresse={ADRESSES[langue === "fr" ? "en" : "fr"].aPropos}
+>
+  <main>
+    <h1>{titre}</h1>
+    {
+      sections.map(({ titre, cle, miseAJour, Content }) => (
+        <section>
+          <h2>{titre}</h2>
+          {miseAJour && <p>{miseAJour}</p>}
+          <div data-corps={cle}>
+            <Content />
+          </div>
+        </section>
+      ))
+    }
+  </main>
+</Page>

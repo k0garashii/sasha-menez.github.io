@@ -1,0 +1,17 @@
+---
+import { Image } from "astro:assets";
+import { periode, type Langue } from "../i18n";
+import { adresse, type Projet } from "../projets";
+
+const { projet, langue } = Astro.props as { projet: Projet; langue: Langue };
+const { titre, titreCarte, resume, debut, fin, technos, image, imageAlt } = projet.data;
+const date = periode(langue, debut, fin);
+---
+
+<article>
+  {image && <Image src={image} alt={imageAlt ?? ""} width={640} />}
+  {date && <p>{date}</p>}
+  <h3><a href={adresse(projet)}>{titreCarte ?? titre}</a></h3>
+  <p>{resume}</p>
+  <ul>{technos.slice(0, 3).map((techno) => <li>{techno}</li>)}</ul>
+</article>

@@ -1,0 +1,11 @@
+---
+import Projet from "../../../layouts/Projet.astro";
+import { chemin, pagesProjet } from "../../../projets";
+
+export async function getStaticPaths() {
+  return (await pagesProjet("en")).map((projet) => ({ params: { chemin: chemin(projet) }, props: { projet } }));
+}
+const { projet } = Astro.props;
+---
+
+<Projet projet={projet} langue="en" />

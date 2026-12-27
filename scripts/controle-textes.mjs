@@ -1,7 +1,8 @@
 // Compare, mot à mot, les textes de l'ancien site (tag « ancien-portfolio »)
-// aux fichiers Markdown de src/content.
+// aux fichiers Markdown de src/content, ou aux pages construites dans dist.
 //
-//   node scripts/controle-textes.mjs            résumé et différences
+//   node scripts/controle-textes.mjs            fichiers Markdown
+//   node scripts/controle-textes.mjs --site     pages construites (après « npm run build »)
 //   node scripts/controle-textes.mjs --detail   liste aussi ce qui est écarté et non traduit
 //
 // Sont comparés dans l'ordre : mots, titres (avec leur niveau), code, formules,
@@ -12,8 +13,11 @@ import { PROJETS, page, accueil, carte, analyser, chercher, classe, texteNet, te
 
 const RACINE = path.join(import.meta.dirname, "..");
 const detail = process.argv.includes("--detail");
+const site = process.argv.includes("--site");
 const net = (t) => t.replace(/\s+/g, " ").trim();
 const nomFichier = (src) => path.posix.basename(src);
+// « image1.CJ3x_Z1.webp » -> « image1 » : Astro ajoute une empreinte et change le format.
+const nomImage = (src) => nomFichier(src).split(".")[0];
 
 // --- Ce qui n'est volontairement pas repris --------------------------------
 const cleI18n = (n) => n.attrs?.["data-i18n"] ?? n.attrs?.["data-i18n-html"] ?? "";
@@ -34,14 +38,27 @@ const CORRECTIONS = [
   { page: "rubiks-cube", langue: "en", ancien: "some of which were re-coded", nouveau: "all of which were re-coded" },
   { page: "enigma-engine-equipe", langue: "fr", ancien: "", nouveau: "Le projet est toujours en cours, avec Eliott Blesz." },
   { page: "enigma-engine-equipe", langue: "en", ancien: "", nouveau: "The project is still in progress, with Eliott Blesz." },
+  { page: "vagues", langue: "fr", ancien: "", nouveau: "Le modèle combine les vagues de Gerstner et celui de Fournier & Reeves." },
+  { page: "vagues", langue: "en", ancien: "", nouveau: "The model combines Gerstner waves with the Fournier & Reeves model." },
+  { page: "tornade", langue: "fr", ancien: "sur quatre facteurs", nouveau: "sur trois facteurs" },
+  { page: "tornade", langue: "en", ancien: "on four major", nouveau: "on three major" },
+  // Galeries ajoutées avec des images jamais affichées sur l'ancien site.
+  { page: "rubiks-cube", langue: "fr", ancien: "", nouveau: "⟦h2⟧ Galerie ⟦image:Un␠Rubik's␠Cube␠5×5␠mélangé,␠avec␠une␠face␠en␠train␠de␠tourner|ScreenShot1⟧ ⟦image:Un␠Rubik's␠Cube␠3×3␠résolu,␠avec␠le␠menu␠de␠réglages|ScreenShot2⟧" },
+  { page: "rubiks-cube", langue: "en", ancien: "", nouveau: "⟦h2⟧ Gallery ⟦image:A␠scrambled␠5×5␠Rubik's␠Cube␠with␠one␠face␠turning|ScreenShot1⟧ ⟦image:A␠solved␠3×3␠Rubik's␠Cube␠with␠the␠settings␠menu|ScreenShot2⟧" },
+  { page: "tornade", langue: "fr", ancien: "", nouveau: "⟦h2⟧ Galerie ⟦image:La␠tornade␠de␠particules␠à␠côté␠d'un␠mannequin␠dans␠Unreal␠Engine|image1⟧" },
+  { page: "tornade", langue: "en", ancien: "", nouveau: "⟦h2⟧ Gallery ⟦image:The␠particle␠tornado␠next␠to␠a␠mannequin␠in␠Unreal␠Engine|image1⟧" },
 ];
-function sansCorrections(corps, projet, langue, problemes) {
+function sansCorrections(liste, projet, langue, problemes) {
+  let texte = liste.join(" ");
   for (const c of CORRECTIONS) {
     if (c.page !== projet.cle || (c.langue && c.langue !== langue)) continue;
-    if (corps.split(c.nouveau).length !== 2) problemes.push(`correction absente ou en double : « ${c.nouveau} »`);
-    corps = corps.replace(c.nouveau, () => c.ancien);
+    // Dans un bloc de code, les espaces sont codés.
+    const formes = [(t) => t, (t) => t.replace(/ /g, "␠")];
+    const forme = formes.find((f) => texte.split(f(c.nouveau)).length === 2);
+    if (!forme) problemes.push(`correction absente ou en double : « ${c.nouveau} »`);
+    else texte = texte.replace(forme(c.nouveau), () => forme(c.ancien));
   }
-  return corps;
+  return texte.split(/\s+/).filter(Boolean);
 }
 
 // --- Texte -> suite de jetons ----------------------------------------------
@@ -71,9 +88,12 @@ function aplatir(n, c) {
     if (texte) ecartes.set(ecart[0], (ecartes.get(ecart[0]) ?? new Set()).add(texte));
     return " ";
   }
-  if (["svg", "script", "style", "iframe", "input"].includes(n.tag)) return " ";
+  if (["svg", "script", "style", "input"].includes(n.tag)) return " ";
+  if (n.tag === "iframe") return bloc("video", `${n.attrs.title}|${n.attrs.src.match(/embed\/([\w-]+)/)[1]}`);
+  // Formule rendue par KaTeX : sa source LaTeX est gardée dans <annotation>.
+  if (n.tag === "math") return formule(texteBrut(chercher(n, (e) => e.tag === "annotation")[0]));
   if (n.tag === "br") return "\n";
-  if (n.tag === "img") return bloc("image", `${n.attrs.alt}|${nomFichier(n.attrs.src)}`);
+  if (n.tag === "img") return bloc("image", `${n.attrs.alt}|${nomImage(n.attrs.src)}`);
   if (n.tag === "pre") {
     const lignes = texteBrut(n).split("\n").map((l) => l.trimEnd());
     while (lignes.length && !lignes[0]) lignes.shift();
@@ -81,6 +101,8 @@ function aplatir(n, c) {
     return bloc("code", lignes.join("\n"));
   }
   const dedans = n.enfants.map((e) => aplatir(e, c)).join("");
+  const video = n.tag === "a" && n.attrs.href.match(/youtube\.com\/watch\?v=([\w-]+)/);
+  if (video) return bloc("video", `${dedans}|${video[1]}`);
   if (/^h[1-6]$/.test(n.tag)) return `\n⟦${n.tag}⟧ ${dedans}\n`;
   if (n.tag === "a" && !chercher(n, (e) => e.tag === "img").length) return `${dedans.trim()}⟦→${lien(n.attrs.href, c.langue, c.ancien)}⟧`;
   // Ancien site : le titre d'une étape et le texte d'une carte étaient séparés par le CSS.
@@ -164,6 +186,14 @@ function markdown(texte) {
   return analyser(html.join("\n"));
 }
 
+// --- Pages construites -------------------------------------------------------
+function lirePage(adresse) {
+  const fichier = path.join(RACINE, "dist", adresse, "index.html");
+  return fs.existsSync(fichier) ? analyser(fs.readFileSync(fichier, "utf8")) : undefined;
+}
+const adresseDe = (projet, langue) => (langue === "fr" ? "projets/" : "en/projects/") + projet[langue].replace(/\/index$/, "");
+const partie = (racine, nom) => chercher(racine, (n) => nom in n.attrs)[0];
+
 function lireMd(fichier) {
   const brut = fs.readFileSync(path.join(RACINE, fichier), "utf8").replace(/\r\n/g, "\n");
   const [, tete, corps] = brut.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
@@ -235,9 +265,6 @@ for (const langue of ["fr", "en"]) {
     const ranges = [meta.duree, meta.equipe, meta.statut, ...(meta.themes ?? []), ...(meta.technos ?? [])];
     for (const b of chercher(tete, (n) => classe(n, "badge")).map(texteNet))
       if (!ranges.includes(b === "UE5" ? "Unreal Engine 5" : b)) problemes.push(`pastille perdue : « ${b} »`);
-    const video = chercher(principal, (n) => n.tag === "iframe")[0];
-    verifier("video", video?.attrs.src.match(/embed\/([\w-]+)/)[1], meta.video);
-    verifier("videoTitre", video?.attrs.title, meta.videoTitre);
     if (projet.cle === "enigma-engine") {
       const image = un((n) => n.tag === "img");
       verifier("imagePageAlt", image.attrs.alt, meta.imagePageAlt);
@@ -269,9 +296,35 @@ for (const langue of ["fr", "en"]) {
     };
     retirer(principal);
     const a = jetons([principal], { ancien: true, langue, projet });
-    const b = jetons([markdown(sansCorrections(corps, projet, langue, problemes))], { ancien: false, langue, projet });
+    let contenu = markdown(corps);
+    if (site) {
+      const construite = lirePage(adresseDe(projet, langue));
+      if (projet.brouillon) {
+        if (construite) problemes.push("brouillon publié");
+        rapport(`dist/${adresseDe(projet, langue)} (brouillon non publié)`, problemes, 0);
+        continue;
+      }
+      if (!construite) {
+        rapport(`dist/${adresseDe(projet, langue)}`, ["page absente"], 0);
+        continue;
+      }
+      contenu = partie(construite, "data-corps");
+      const visible = (racine, textes, ou) => {
+        const texte = texteNet(racine);
+        for (const t of textes) if (t && !texte.includes(net(t))) problemes.push(`absent de ${ou} : « ${t} »`);
+      };
+      visible(partie(construite, "data-tete"), [meta.titre, meta.part, meta.surtitre, meta.chapo, meta.duree, meta.equipe, ...(meta.etiquettes ?? []), ...(meta.technos ?? [])], "l'en-tête");
+      verifier("onglet", meta.titreOnglet, texteNet(chercher(construite, (n) => n.tag === "title")[0]));
+      if (projet.carte) {
+        const accueilConstruit = lirePage(langue === "fr" ? "" : "en");
+        visible(accueilConstruit, [meta.titreCarte, meta.resume], "l'accueil");
+        if (!chercher(accueilConstruit, (n) => n.tag === "img" && n.attrs.alt === meta.imageAlt).length) problemes.push("image de carte absente de l'accueil");
+        visible(lirePage(langue === "fr" ? "projets" : "en/projects"), [meta.titreCarte, meta.resume], "la liste des projets");
+      }
+    }
+    const b = sansCorrections(jetons([contenu], { ancien: false, langue, projet }), projet, langue, problemes);
     problemes.push(...differences(a, b).map(ecrire));
-    rapport(fichier, problemes, a.length);
+    rapport(site ? fichier.replace("src/content", "dist <-") : fichier, problemes, a.length);
 
     // Textes restés en français sur la page anglaise.
     if (langue === "en") {
@@ -303,16 +356,17 @@ for (const langue of ["fr", "en"]) {
   const sansNiveau = (l) => l.filter((x) => !/^⟦h\d⟧$/.test(x));
   for (const n of chercher(blocs[0], () => true)) n.enfants = n.enfants.filter((e) => !e.attrs || (!attributs(e, "about-title") && !classe(e, "about-actions")));
   const a = sansNiveau(jetons(blocs, { ancien: true, langue, projet: {} }));
-  const b = sansNiveau(jetons([markdown(corps)], { ancien: false, langue, projet: {} }));
+  const contenu = site ? partie(lirePage(langue === "fr" ? "a-propos" : "en/about"), "data-corps") : markdown(corps);
+  const b = sansNiveau(jetons([contenu], { ancien: false, langue, projet: {} }));
   const problemes = differences(a, b).map(ecrire);
   if (meta.titrePage !== titre) problemes.push(`titrePage : attendu « ${titre} », trouvé « ${meta.titrePage} »`);
   const pageAccueil = lireMd(langue === "fr" ? "src/content/pages/fr/accueil.md" : "src/content/pages/en/home.md").meta;
   if (pageAccueil.boutonCv !== bouton) problemes.push(`boutonCv : attendu « ${bouton} »`);
   if (pageAccueil.photoAlt !== "Portrait de Sasha Menez") problemes.push("photoAlt différent");
-  rapport(fichier, problemes, a.length);
+  rapport(site ? fichier.replace("src/content", "dist <-") : fichier, problemes, a.length);
 }
 
-console.log(`\n${pages} pages contrôlées, ${mots} jetons comparés, ${total} différence(s).`);
+console.log(`\n${site ? "Pages construites" : "Fichiers Markdown"} : ${pages} pages contrôlées, ${mots} jetons comparés, ${total} différence(s).`);
 if (detail) {
   console.log("\nCorrections demandées par Sasha :");
   for (const c of CORRECTIONS) console.log(`- ${c.page} : « ${c.ancien} » → « ${c.nouveau} »`);

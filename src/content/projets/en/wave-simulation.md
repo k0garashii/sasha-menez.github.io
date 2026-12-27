@@ -34,6 +34,8 @@ WaveSim is the simulation part of Hofund, a tech art project made in Unreal Engi
 
 ## Gerstner waves
 
+The model combines Gerstner waves with the Fournier & Reeves model.
+
 A simple sine wave only moves the surface up and down. A Gerstner wave also moves each point horizontally, which sharpens the crests and flattens the troughs. The shader sums several waves, each with its direction $D$, wavelength $\lambda$ and steepness $Q$.
 
 $$

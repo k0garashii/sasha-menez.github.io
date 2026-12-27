@@ -7,13 +7,12 @@ titreOnglet: "Détails du Projet | Tornade"
 debut: "2025-12"
 fin: "2026-01"
 duree: "1 semaine"
+datesSurLaPage: false
 equipe: "Projet Perso"
 technos: ["Unreal Engine 5", "C++", "Niagara", "HLSL"]
 themes: ["Mathématiques"]
 image: "../../../assets/projets/tornade/TornadoLogo.png"
 imageAlt: "Logo du projet Tornado"
-video: "vYBzyeHyQ24"
-videoTitre: "Tornado Simulation in UE5 | K0garashii"
 github: "https://github.com/k0garashii/TornadoSim"
 ---
 
@@ -30,9 +29,11 @@ L'objectif était de réaliser une simulation de tornade dans un environnement 3
 
 ## Représentation visuelle
 
+[Tornado Simulation in UE5 | K0garashii](https://www.youtube.com/watch?v=vYBzyeHyQ24)
+
 ## Comment fonctionne la tornade ?
 
-Concrètement, une tornade possède plusieurs caractéristiques physiques distinctes, telles que la rotation rapide de l'air, une pression atmosphérique basse au centre et des forces de turbulence qui influencent son comportement dynamique. Dans ce projet, je me suis concentré sur quatre facteurs physiques majeurs.
+Concrètement, une tornade possède plusieurs caractéristiques physiques distinctes, telles que la rotation rapide de l'air, une pression atmosphérique basse au centre et des forces de turbulence qui influencent son comportement dynamique. Dans ce projet, je me suis concentré sur trois facteurs physiques majeurs.
 
 ### Le bruit
 
@@ -104,3 +105,7 @@ FVector BaseVelocity = FinalVr * radial + FinalVtheta * tangential + FinalVz * F
 ## Ouverture
 
 Maintenant que la représentation visuelle de la tornade est fonctionnelle et réaliste, il reste à créer les interactions avec les objets environnants. C'est ce qui sera poursuivi dans une future itération du projet.
+
+## Galerie
+
+![La tornade de particules à côté d'un mannequin dans Unreal Engine](../../../assets/projets/tornade/image1.png)

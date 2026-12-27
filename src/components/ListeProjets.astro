@@ -1,0 +1,42 @@
+---
+import Page from "../layouts/Page.astro";
+import { ADRESSES, periode, TEXTES, type Langue } from "../i18n";
+import { adresse, listeProjets, type Projet } from "../projets";
+
+const { langue } = Astro.props as { langue: Langue };
+const t = TEXTES[langue];
+
+// Groupés par année de fin ; un projet en cours va avec son année de début.
+const annees = new Map<string, Projet[]>();
+for (const projet of await listeProjets(langue)) {
+  const annee = (projet.data.fin ?? projet.data.debut ?? "").slice(0, 4);
+  annees.set(annee, [...(annees.get(annee) ?? []), projet]);
+}
+const groupes = [...annees].sort(([a], [b]) => b.localeCompare(a));
+---
+
+<Page
+  langue={langue}
+  titre={`${t.tousLesProjets} | Sasha Menez`}
+  autreAdresse={ADRESSES[langue === "fr" ? "en" : "fr"].projets}
+>
+  <main>
+    <h1>{t.tousLesProjets}</h1>
+    {
+      groupes.map(([annee, projets]) => (
+        <section>
+          {annee && <h2>{annee}</h2>}
+          <ul>
+            {projets.map((p) => (
+              <li>
+                <p>{periode(langue, p.data.debut, p.data.fin)}</p>
+                <h3><a href={adresse(p)}>{p.data.titreCarte ?? p.data.titre}</a></h3>
+                <p>{p.data.resume}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))
+    }
+  </main>
+</Page>

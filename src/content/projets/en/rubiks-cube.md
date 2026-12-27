@@ -12,8 +12,6 @@ technos: ["Unity", "C#"]
 themes: ["Mathematics"]
 image: "../../../assets/projets/rubiks-cube/QuaterCubeLogo.png"
 imageAlt: "Logo du projet QuaterCube"
-video: "vks3k49BSY8"
-videoTitre: "Rubik's Cube Simulation with Quaternions in Unity | K0garashii"
 ---
 
 ## Project goal
@@ -34,3 +32,11 @@ QuaterCube is a Unity project aimed at exploring and mastering the use of quater
 **Restore** : recreates the cube from saved data and restores the last known state.
 
 ## Visual preview
+
+[Rubik's Cube Simulation with Quaternions in Unity | K0garashii](https://www.youtube.com/watch?v=vks3k49BSY8)
+
+## Gallery
+
+![A scrambled 5×5 Rubik's Cube with one face turning](../../../assets/projets/rubiks-cube/ScreenShot1.png)
+
+![A solved 3×3 Rubik's Cube with the settings menu](../../../assets/projets/rubiks-cube/ScreenShot2.png)

@@ -2,6 +2,7 @@
 cle: "accueil"
 titre: "Hi, I'm Sasha!"
 sousTitre: "Engineering student in programming at ISART Digital."
+titreOnglet: "Sasha Menez | Portfolio"
 photoAlt: "Portrait de Sasha Menez"
 boutonCv: "View my CV"
 parcours:

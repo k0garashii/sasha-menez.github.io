@@ -2,6 +2,8 @@
 cle: "accueil"
 titre: "Salut, moi c'est Sasha !"
 sousTitre: "Élève ingénieur en programmation à ISART Digital."
+titreOnglet: "Sasha Menez | Portfolio"
+description: "Portfolio de Sasha Menez: projets en maths, physique, programmation, IA et simulations."
 photoAlt: "Portrait de Sasha Menez"
 boutonCv: "Voir mon CV"
 parcours:

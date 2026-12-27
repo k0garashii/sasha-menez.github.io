@@ -35,6 +35,8 @@ WaveSim est la partie simulation de Hofund, un projet techart réalisé sous Unr
 
 ## Des vagues de Gerstner
 
+Le modèle combine les vagues de Gerstner et celui de Fournier & Reeves.
+
 Une simple sinusoïde ne fait que monter et descendre la surface. Une vague de Gerstner déplace aussi chaque point à l'horizontale, ce qui resserre les crêtes et aplatit les creux. Le shader additionne plusieurs vagues, chacune avec sa direction $D$, sa longueur d'onde $\lambda$ et sa cambrure $Q$.
 
 $$

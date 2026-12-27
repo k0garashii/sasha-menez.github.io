@@ -1,0 +1,15 @@
+---
+import { LIENS, TEXTES, type Langue } from "../i18n";
+
+const { langue } = Astro.props as { langue: Langue };
+---
+
+<footer>
+  <ul>
+    <li><a href={`mailto:${LIENS.email}`}>{LIENS.email}</a></li>
+    <li><a href={LIENS.linkedin}>LinkedIn</a></li>
+    <li><a href={LIENS.github}>GitHub</a></li>
+    <li><a href={LIENS.cv}>{TEXTES[langue].cv}</a></li>
+  </ul>
+  <p>© 2026 Sasha Menez</p>
+</footer>

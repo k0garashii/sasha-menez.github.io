@@ -1,0 +1,53 @@
+---
+import { Image } from "astro:assets";
+import { getEntry, render } from "astro:content";
+import photo from "../assets/ImageMoi.JPG";
+import CarteProjet from "./CarteProjet.astro";
+import Page from "../layouts/Page.astro";
+import { ADRESSES, LIENS, TEXTES, type Langue } from "../i18n";
+import { listeProjets } from "../projets";
+
+const { langue } = Astro.props as { langue: Langue };
+const accueil = (await getEntry("pages", langue === "fr" ? "fr/accueil" : "en/home"))!;
+const { Content } = await render(accueil);
+const d = accueil.data;
+const t = TEXTES[langue];
+const projets = (await listeProjets(langue)).slice(0, 6);
+---
+
+<Page
+  langue={langue}
+  titre={d.titreOnglet!}
+  description={d.description}
+  autreAdresse={ADRESSES[langue === "fr" ? "en" : "fr"].accueil}
+>
+  <main>
+    <section>
+      <Image src={photo} alt={d.photoAlt!} width={160} height={160} />
+      <h1>{d.titre}</h1>
+      <p>{d.sousTitre}</p>
+      <Content />
+      <ul>
+        <li><a href={LIENS.cv}>{d.boutonCv}</a></li>
+        <li><a href={LIENS.github}>GitHub</a></li>
+        <li><a href={LIENS.linkedin}>LinkedIn</a></li>
+      </ul>
+    </section>
+    <section>
+      <h2>{t.parcours}</h2>
+      <dl>
+        {d.parcours.map((ligne) => (
+          <Fragment>
+            <dt>{ligne.date}</dt>
+            <dd>{ligne.texte}</dd>
+          </Fragment>
+        ))}
+      </dl>
+    </section>
+    <section>
+      <h2>{t.derniersProjets}</h2>
+      {projets.map((projet) => <CarteProjet projet={projet} langue={langue} />)}
+      <p><a href={ADRESSES[langue].projets}>{t.tousLesProjets}</a></p>
+    </section>
+  </main>
+</Page>

@@ -1,0 +1,26 @@
+---
+import { ADRESSES, LIENS, TEXTES, type Langue } from "../i18n";
+
+interface Props {
+  langue: Langue;
+  /** Même page dans l'autre langue. */
+  autreAdresse: string;
+}
+const { langue, autreAdresse } = Astro.props;
+const t = TEXTES[langue];
+const a = ADRESSES[langue];
+const autre = langue === "fr" ? "en" : "fr";
+const ici = Astro.url.pathname;
+---
+
+<header>
+  <a href={a.accueil}>Sasha Menez</a>
+  <nav aria-label={t.menuPrincipal}>
+    <ul>
+      <li><a href={a.projets} aria-current={ici === a.projets ? "page" : undefined}>{t.projets}</a></li>
+      <li><a href={a.aPropos} aria-current={ici === a.aPropos ? "page" : undefined}>{t.aPropos}</a></li>
+      <li><a href={LIENS.cv}>{t.cv}</a></li>
+      <li><a href={autreAdresse} hreflang={autre} lang={autre} aria-label={t.autreLangueLong}>{t.autreLangue}</a></li>
+    </ul>
+  </nav>
+</header>

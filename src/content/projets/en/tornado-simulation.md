@@ -7,13 +7,12 @@ titreOnglet: "Project Details | Tornado"
 debut: "2025-12"
 fin: "2026-01"
 duree: "1 week"
+datesSurLaPage: false
 equipe: "Side Project"
 technos: ["Unreal Engine 5", "C++", "Niagara", "HLSL"]
 themes: ["Mathematics"]
 image: "../../../assets/projets/tornade/TornadoLogo.png"
 imageAlt: "Logo du projet Tornado"
-video: "vYBzyeHyQ24"
-videoTitre: "Tornado Simulation in UE5 | K0garashii"
 github: "https://github.com/k0garashii/TornadoSim"
 ---
 
@@ -30,9 +29,11 @@ The goal was to build a tornado simulation in a 3D environment, including the mo
 
 ## Visual preview
 
+[Tornado Simulation in UE5 | K0garashii](https://www.youtube.com/watch?v=vYBzyeHyQ24)
+
 ## How does the tornado work?
 
-In practice, a tornado has several distinct physical characteristics, such as rapid air rotation, low atmospheric pressure at the core, and turbulence forces that influence its dynamic behavior. In this project, I focused on four major physical factors.
+In practice, a tornado has several distinct physical characteristics, such as rapid air rotation, low atmospheric pressure at the core, and turbulence forces that influence its dynamic behavior. In this project, I focused on three major physical factors.
 
 ### Noise
 
@@ -104,3 +105,7 @@ FVector BaseVelocity = FinalVr * radial + FinalVtheta * tangential + FinalVz * F
 ## Next steps
 
 Now that the visual representation of the tornado is functional and realistic, the next step is to create interactions with surrounding objects. That will be the focus of a future iteration of the project.
+
+## Gallery
+
+![The particle tornado next to a mannequin in Unreal Engine](../../../assets/projets/tornade/image1.png)

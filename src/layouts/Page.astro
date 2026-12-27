@@ -1,0 +1,28 @@
+---
+import Entete from "../components/Entete.astro";
+import PiedDePage from "../components/PiedDePage.astro";
+import type { Langue } from "../i18n";
+
+interface Props {
+  langue: Langue;
+  titre: string;
+  description?: string;
+  autreAdresse: string;
+}
+const { langue, titre, description, autreAdresse } = Astro.props;
+---
+
+<!doctype html>
+<html lang={langue}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titre}</title>
+    {description && <meta name="description" content={description} />}
+  </head>
+  <body>
+    <Entete langue={langue} autreAdresse={autreAdresse} />
+    <slot />
+    <PiedDePage langue={langue} />
+  </body>
+</html>
