@@ -1,0 +1,54 @@
+---
+import Page from "../layouts/Page.astro";
+import { ADRESSES, TEXTES } from "../i18n";
+
+// Une seule page pour les deux langues : Vercel l'affiche pour toute adresse inconnue.
+const blocs = [
+  { langue: "fr", titre: "Cette page n'existe pas.", texte: "Le lien est peut-être ancien, ou l'adresse mal tapée." },
+  { langue: "en", titre: "This page doesn't exist.", texte: "The link may be old, or the address mistyped." },
+] as const;
+---
+
+<Page langue="fr" titre="Page introuvable | Sasha Menez" description={blocs[0].titre} autreAdresse={ADRESSES.en.accueil} masquee>
+  <main>
+    {
+      blocs.map(({ langue, titre, texte }, i) => {
+        const Titre = i === 0 ? "h1" : "h2";
+        return (
+          <section lang={langue}>
+            <Titre>{titre}</Titre>
+            <p>{texte}</p>
+            <ul>
+              <li><a href={ADRESSES[langue].accueil}>{TEXTES[langue].accueil}</a></li>
+              <li><a href={ADRESSES[langue].projets}>{TEXTES[langue].tousLesProjets}</a></li>
+            </ul>
+          </section>
+        );
+      })
+    }
+  </main>
+</Page>
+
+<style>
+  section {
+    margin-top: 2rem;
+  }
+  section + section {
+    margin-top: var(--entre-sections);
+  }
+  p {
+    margin-top: 1rem;
+  }
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    margin-top: 1rem;
+    padding: 0;
+    list-style: none;
+  }
+  a {
+    display: inline-block;
+    padding-block: 0.25rem;
+  }
+</style>

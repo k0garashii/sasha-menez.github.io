@@ -1,7 +1,7 @@
 ---
 import "katex/dist/katex.min.css";
 import "../styles/projet.css";
-import { Image } from "astro:assets";
+import { getImage, Image } from "astro:assets";
 import { render } from "astro:content";
 import MenuProjet from "../components/MenuProjet.astro";
 import SommaireProjet from "../components/SommaireProjet.astro";
@@ -23,6 +23,12 @@ const corps = projet.body ?? "";
 const nomImage = image?.src.split("/").pop()!.split(/[.?]/)[0];
 const montrerImage = image && !corps.includes("youtube.com/watch") && !corps.includes(`/${nomImage}.`);
 
+// Image de partage. Les pages du moteur sans image prennent celle du moteur ; un logo presque carré reste carré.
+const moteurAccueil = (await pagesMoteur(langue))[0].data;
+const source = estPageMoteur(projet) ? moteurAccueil.imagePage! : d.image!;
+const largeur = source.width / source.height < 1.4 ? 630 : 1200;
+const partage = await getImage({ src: source, width: largeur, height: 630, fit: "cover", format: "jpg" });
+
 const moteur = estPageMoteur(projet) ? await pagesMoteur(langue) : [];
 const rang = moteur.findIndex((p) => p.id === projet.id);
 const precedent = moteur[rang - 1];
@@ -30,7 +36,14 @@ const suivant = moteur[rang + 1];
 const autreProjet = await projetSuivant(projet, langue);
 ---
 
-<Page langue={langue} titre={d.titreOnglet} description={d.description} autreAdresse={await traduction(projet)}>
+{/* Sans description, la page reprend le résumé de sa carte, ou son introduction. */}
+<Page
+  langue={langue}
+  titre={d.titreOnglet}
+  description={(d.description ?? d.resume ?? d.chapo)!}
+  autreAdresse={await traduction(projet)}
+  partage={{ src: partage.src, largeur }}
+>
   <div class="projet">
     <MenuProjet projet={projet} langue={langue} titres={headings} />
     {/* Sur mobile, ce bloc remplace le menu de gauche. */}

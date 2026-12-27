@@ -6,9 +6,12 @@ import { adresse, listeProjets, type Projet } from "../projets";
 const { langue } = Astro.props as { langue: Langue };
 const t = TEXTES[langue];
 
+const projets = await listeProjets(langue);
+const description = `${t.tousLesProjets}${langue === "fr" ? " :" : ":"} ${projets.map((p) => p.data.titreCarte ?? p.data.titre).join(", ")}.`;
+
 // Groupés par année de fin ; un projet en cours va avec son année de début.
 const annees = new Map<string, Projet[]>();
-for (const projet of await listeProjets(langue)) {
+for (const projet of projets) {
   const annee = (projet.data.fin ?? projet.data.debut ?? "").slice(0, 4);
   annees.set(annee, [...(annees.get(annee) ?? []), projet]);
 }
@@ -18,6 +21,7 @@ const groupes = [...annees].sort(([a], [b]) => b.localeCompare(a));
 <Page
   langue={langue}
   titre={`${t.tousLesProjets} | Sasha Menez`}
+  description={description}
   autreAdresse={ADRESSES[langue === "fr" ? "en" : "fr"].projets}
 >
   <main>

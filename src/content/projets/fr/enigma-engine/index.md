@@ -3,7 +3,7 @@ cle: "enigma-engine"
 titre: "EnigmaEngine"
 titreCarte: "Création d'un moteur de jeu"
 resume: "Recréer les fonctionnalités d'un moteur de jeu style Unity / Unreal dans le but de créer un jeu de voiture."
-titreOnglet: "Détails du Projet | EnigmaEngine"
+titreOnglet: "EnigmaEngine | Sasha Menez"
 description: "Présentation d'EnigmaEngine, un moteur 3D en C++ avec éditeur, rendu temps réel, physique véhicule et hot reload."
 ordre: 0
 debut: "2026-03"

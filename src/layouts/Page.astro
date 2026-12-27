@@ -8,10 +8,18 @@ import type { Langue } from "../i18n";
 interface Props {
   langue: Langue;
   titre: string;
-  description?: string;
+  description: string;
   autreAdresse: string;
+  /** Image affichée quand la page est partagée, haute de 630 px. */
+  partage?: { src: string; largeur: number };
+  /** Page 404 : absente des moteurs de recherche. */
+  masquee?: boolean;
 }
-const { langue, titre, description, autreAdresse } = Astro.props;
+const { langue, titre, description, autreAdresse, partage = { src: `/partage-${Astro.props.langue}.jpg`, largeur: 1200 }, masquee } = Astro.props;
+const autre = langue === "fr" ? "en" : "fr";
+const absolue = (chemin: string) => new URL(chemin, Astro.site).href;
+const ici = absolue(Astro.url.pathname);
+const locales = { fr: "fr_FR", en: "en_US" };
 ---
 
 <!doctype html>
@@ -20,7 +28,32 @@ const { langue, titre, description, autreAdresse } = Astro.props;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{titre}</title>
-    {description && <meta name="description" content={description} />}
+    <meta name="description" content={description} />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/icone-192.png" type="image/png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    {
+      masquee ? (
+        <meta name="robots" content="noindex" />
+      ) : (
+        <>
+          <link rel="canonical" href={ici} />
+          <link rel="alternate" hreflang={langue} href={ici} />
+          <link rel="alternate" hreflang={autre} href={absolue(autreAdresse)} />
+          <meta property="og:type" content="website" />
+          <meta property="og:site_name" content="Sasha Menez" />
+          <meta property="og:title" content={titre} />
+          <meta property="og:description" content={description} />
+          <meta property="og:url" content={ici} />
+          <meta property="og:locale" content={locales[langue]} />
+          <meta property="og:locale:alternate" content={locales[autre]} />
+          <meta property="og:image" content={absolue(partage.src)} />
+          <meta property="og:image:width" content={String(partage.largeur)} />
+          <meta property="og:image:height" content="630" />
+          <meta name="twitter:card" content={partage.largeur === 1200 ? "summary_large_image" : "summary"} />
+        </>
+      )
+    }
     <Font cssVariable="--police-texte" preload />
     <Font cssVariable="--police-mono" preload />
   </head>

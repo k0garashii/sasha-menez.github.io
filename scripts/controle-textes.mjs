@@ -260,7 +260,9 @@ for (const langue of ["fr", "en"]) {
     const un = (test) => chercher(tete, test)[0];
     const texteDe = (n) => n && texteNet(n);
     verifier("titre", texteDe(un((n) => n.tag === "h1")), meta.titre);
-    verifier("titreOnglet", ancienne.titreOnglet, meta.titreOnglet);
+    // Étape 6 : les titres d'onglet peu parlants (« Détails du Projet | Canon ») reprennent le titre de la page.
+    const peuParlant = !projet.brouillon && /^(Détails du Projet|Project Details) \||^Simulation de vagues$/.test(ancienne.titreOnglet);
+    verifier("titreOnglet", peuParlant ? `${meta.titre} | Sasha Menez` : ancienne.titreOnglet, meta.titreOnglet);
     if (langue === "fr") verifier("description", ancienne.description, meta.description);
     verifier("part", texteDe(un((n) => classe(n, "engine-owner"))), meta.part);
     verifier("surtitre", texteDe(un((n) => classe(n, "engine-section-label"))), meta.surtitre);

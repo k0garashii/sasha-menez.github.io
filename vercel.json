@@ -1,0 +1,29 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "astro",
+  "trailingSlash": true,
+  "redirects": [
+    {"source": "/index.html", "destination": "/", "permanent": true},
+    {"source": "/html/Engine/engine.html", "destination": "/projets/enigma-engine/", "permanent": true},
+    {"source": "/html/Engine/physics.html", "destination": "/projets/enigma-engine/physique/", "permanent": true},
+    {"source": "/html/Engine/scripting.html", "destination": "/projets/enigma-engine/scripting/", "permanent": true},
+    {"source": "/html/Engine/audio.html", "destination": "/projets/enigma-engine/audio/", "permanent": true},
+    {"source": "/html/Engine/rendering.html", "destination": "/projets/enigma-engine/rendu/", "permanent": true},
+    {"source": "/html/Engine/serialisation.html", "destination": "/projets/enigma-engine/serialisation/", "permanent": true},
+    {"source": "/html/Engine/tools.html", "destination": "/projets/enigma-engine/editeur-outils/", "permanent": true},
+    {"source": "/html/Engine/ai-chat-action.html", "destination": "/projets/enigma-engine/ia/", "permanent": true},
+    {"source": "/html/Engine/team.html", "destination": "/projets/enigma-engine/equipe-bilan/", "permanent": true},
+    {"source": "/html/Engine/gallery.html", "destination": "/projets/enigma-engine/galerie/", "permanent": true},
+    {"source": "/html/WaveSim/wave_sim.html", "destination": "/projets/simulation-vagues/", "permanent": true},
+    {"source": "/html/Tornado/tornado.html", "destination": "/projets/simulation-tornade/", "permanent": true},
+    {"source": "/html/SolarSystem/solar_system.html", "destination": "/projets/systeme-solaire/", "permanent": true},
+    {"source": "/html/Rubik'sCube/quater_cube.html", "destination": "/projets/rubiks-cube/", "permanent": true},
+    {"source": "/html/Rubik%27sCube/quater_cube.html", "destination": "/projets/rubiks-cube/", "permanent": true},
+    {"source": "/html/Canon/canon.html", "destination": "/projets/tir-de-canon/", "permanent": true},
+    {"source": "/html/Canon/TP_Canon.zip", "destination": "/TP_Canon.zip", "permanent": true},
+    {"source": "/html/Chromestesia/chromestesia.html", "destination": "/projets/", "permanent": true},
+    {"source": "/html/Collision3D/collision3D.html", "destination": "/projets/", "permanent": true},
+    {"source": "/html/ProceduralGeneration/procedural_generation.html", "destination": "/projets/", "permanent": true},
+    {"source": "/html/TowerDefense/tower_defense.html", "destination": "/projets/", "permanent": true}
+  ]
+}

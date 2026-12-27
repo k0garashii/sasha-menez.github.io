@@ -11,11 +11,14 @@ const entrees = (await getCollection("pages", (p) => p.id.startsWith(dossier) &&
 );
 const sections = await Promise.all(entrees.map(async (p) => ({ ...p.data, ...(await render(p)) })));
 const titre = sections[0].titrePage!;
+// Le premier paragraphe de la page.
+const description = entrees[0].body!.trim().split(/\r?\n\r?\n/)[0];
 ---
 
 <Page
   langue={langue}
   titre={`${titre} | Sasha Menez`}
+  description={description}
   autreAdresse={ADRESSES[langue === "fr" ? "en" : "fr"].aPropos}
 >
   <main>

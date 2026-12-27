@@ -18,7 +18,7 @@ const projets = (await listeProjets(langue)).slice(0, 6);
 <Page
   langue={langue}
   titre={d.titreOnglet!}
-  description={d.description}
+  description={(d.description ?? d.sousTitre)!}
   autreAdresse={ADRESSES[langue === "fr" ? "en" : "fr"].accueil}
 >
   <main>

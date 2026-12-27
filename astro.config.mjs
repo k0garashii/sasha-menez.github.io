@@ -5,6 +5,7 @@ import rehypeKatex from "rehype-katex";
 import images from "./scripts/images.mjs";
 import legendes from "./scripts/legendes.mjs";
 import code from "./scripts/code.mjs";
+import menage from "./scripts/menage.mjs";
 import videos from "./scripts/videos.mjs";
 
 const plex = (nom, cssVariable, fallbacks, graisses) => ({
@@ -26,6 +27,7 @@ export default defineConfig({
   trailingSlash: "always",
   // « true » garde les espaces entre les éléments en ligne (le défaut d'Astro 7 les retire).
   compressHTML: true,
+  integrations: [menage()],
   // Polices hébergées par le site.
   fonts: [
     plex("Sans", "--police-texte", ["Arial", "sans-serif"], [400, 600]),

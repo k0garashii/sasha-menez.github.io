@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://sasha-menez-portfolio.vercel.app/sitemap.xml

@@ -3,7 +3,7 @@ cle: "enigma-engine"
 titre: "EnigmaEngine"
 titreCarte: "Game Engine Creation"
 resume: "Rebuilding the features of a Unity / Unreal-style game engine in order to make a car game."
-titreOnglet: "Project Details | EnigmaEngine"
+titreOnglet: "EnigmaEngine | Sasha Menez"
 ordre: 0
 debut: "2026-03"
 duree: "10 weeks"
