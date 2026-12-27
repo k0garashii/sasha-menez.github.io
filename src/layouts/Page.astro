@@ -19,6 +19,7 @@ const { langue, titre, description, autreAdresse } = Astro.props;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{titre}</title>
     {description && <meta name="description" content={description} />}
+    <slot name="tete" />
   </head>
   <body>
     <Entete langue={langue} autreAdresse={autreAdresse} />

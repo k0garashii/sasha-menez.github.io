@@ -1,5 +1,6 @@
 ---
-import { Image } from "astro:assets";
+import "../styles/base.css";
+import { Font, Image } from "astro:assets";
 import { getEntry, render } from "astro:content";
 import photo from "../assets/ImageMoi.JPG";
 import CarteProjet from "./CarteProjet.astro";
@@ -21,21 +22,28 @@ const projets = (await listeProjets(langue)).slice(0, 6);
   description={d.description}
   autreAdresse={ADRESSES[langue === "fr" ? "en" : "fr"].accueil}
 >
+  {/* Étape 3 : style sur l'accueil seulement. À déplacer dans Page.astro à l'étape 5. */}
+  <Fragment slot="tete">
+    <Font cssVariable="--police-texte" preload />
+    <Font cssVariable="--police-mono" preload />
+  </Fragment>
   <main>
-    <section>
-      <Image src={photo} alt={d.photoAlt!} width={160} height={160} />
-      <h1>{d.titre}</h1>
-      <p>{d.sousTitre}</p>
-      <Content />
-      <ul>
-        <li><a href={LIENS.cv}>{d.boutonCv}</a></li>
-        <li><a href={LIENS.github}>GitHub</a></li>
-        <li><a href={LIENS.linkedin}>LinkedIn</a></li>
-      </ul>
+    <section class="presentation">
+      <Image class="photo" src={photo} alt={d.photoAlt!} width={160} height={160} densities={[1, 2]} loading="eager" fetchpriority="high" />
+      <div>
+        <h1>{d.titre}</h1>
+        <p class="role">{d.sousTitre}</p>
+        <Content />
+        <ul class="actions">
+          <li><a class="bouton" href={LIENS.cv}>{d.boutonCv}</a></li>
+          <li><a href={LIENS.github}>GitHub</a></li>
+          <li><a href={LIENS.linkedin}>LinkedIn</a></li>
+        </ul>
+      </div>
     </section>
     <section>
       <h2>{t.parcours}</h2>
-      <dl>
+      <dl class="parcours">
         {d.parcours.map((ligne) => (
           <Fragment>
             <dt>{ligne.date}</dt>
@@ -46,8 +54,116 @@ const projets = (await listeProjets(langue)).slice(0, 6);
     </section>
     <section>
       <h2>{t.derniersProjets}</h2>
-      {projets.map((projet) => <CarteProjet projet={projet} langue={langue} />)}
-      <p><a href={ADRESSES[langue].projets}>{t.tousLesProjets}</a></p>
+      <div class="cartes">{projets.map((projet) => <CarteProjet projet={projet} langue={langue} />)}</div>
+      <p class="tous"><a href={ADRESSES[langue].projets}>{t.tousLesProjets}</a></p>
     </section>
   </main>
 </Page>
+
+<style>
+  section + section {
+    margin-top: var(--entre-sections);
+  }
+  h2 {
+    margin-bottom: 1.5rem;
+  }
+
+  .presentation {
+    display: flex;
+    align-items: flex-start;
+    gap: 2.5rem;
+    margin-top: 2rem;
+  }
+  .photo {
+    flex: none;
+    width: 160px;
+    height: 160px;
+    border-radius: var(--arrondi);
+    object-fit: cover;
+  }
+  .role {
+    margin-top: 0.5rem;
+    color: var(--texte-secondaire);
+    font-size: var(--taille-sous-titre);
+  }
+  /* Liste écrite dans le fichier Markdown. */
+  .presentation :global(ul:not(.actions)) {
+    display: grid;
+    gap: 0.25rem;
+    margin-top: 1.5rem;
+    padding-left: 1.25rem;
+  }
+  .presentation :global(li::marker) {
+    color: var(--texte-secondaire);
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.5rem;
+    margin-top: 2rem;
+    padding: 0;
+    list-style: none;
+  }
+  .actions a,
+  .tous a {
+    display: inline-block;
+    padding-block: 0.25rem;
+  }
+  .actions .bouton {
+    display: inline-block;
+    padding: 0.5rem 1.5rem;
+    border-radius: var(--arrondi-petit);
+    background: var(--accent);
+    color: #fff;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color var(--transition);
+  }
+  .bouton:hover {
+    background: var(--accent-survol);
+    color: #fff;
+  }
+
+  .parcours {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 0.5rem 2rem;
+  }
+  dt {
+    color: var(--texte-secondaire);
+    font-family: var(--police-mono);
+    font-size: var(--taille-petit);
+    /* Même ligne de base que le texte. */
+    line-height: calc(1.65 * var(--taille-texte));
+  }
+
+  .cartes {
+    display: grid;
+    gap: 1.5rem;
+  }
+  .tous {
+    margin-top: 2rem;
+  }
+
+  @media (min-width: 36rem) {
+    .cartes {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (min-width: 56rem) {
+    .cartes {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  @media (max-width: 36rem) {
+    .presentation {
+      flex-direction: column;
+      gap: 1.5rem;
+      margin-top: 1rem;
+    }
+    .parcours {
+      column-gap: 1rem;
+    }
+  }
+</style>

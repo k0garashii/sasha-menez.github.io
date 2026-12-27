@@ -1,0 +1,147 @@
+@import "./variables.css";
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--fond);
+  color: var(--texte);
+  font-family: var(--police-texte);
+  font-size: var(--taille-texte);
+  line-height: 1.65;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-weight: 600;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+h1 {
+  font-size: var(--taille-page);
+}
+h2 {
+  font-size: var(--taille-section);
+}
+h3 {
+  font-size: var(--taille-sous-titre);
+}
+
+p,
+ul,
+ol,
+dl,
+dd {
+  margin: 0;
+}
+
+strong {
+  font-weight: 600;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: var(--accent);
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+  transition: color var(--transition);
+}
+a:hover {
+  color: var(--accent-survol);
+}
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: var(--arrondi-petit);
+}
+
+/* En-tête, contenu et footer : même largeur, mêmes marges. */
+body > header,
+body > main,
+body > footer {
+  max-width: calc(var(--largeur-site) + 3rem);
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+}
+
+/* En-tête */
+body > header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: 2rem;
+  padding-block: 1.5rem;
+}
+body > header a {
+  display: block;
+  padding-block: 0.25rem;
+  color: var(--texte);
+  text-decoration: none;
+}
+body > header a:hover,
+body > header [aria-current="page"] {
+  color: var(--accent);
+}
+body > header > a {
+  font-size: var(--taille-sous-titre);
+  font-weight: 600;
+}
+body > header ul {
+  display: flex;
+  gap: 1.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+/* Footer */
+body > footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  margin-top: var(--entre-sections);
+  padding-block: 2rem 3rem;
+  color: var(--texte-secondaire);
+  font-size: var(--taille-petit);
+}
+body > footer::before {
+  content: "";
+  flex-basis: 100%;
+  margin-bottom: 1.5rem;
+  border-top: 1px solid var(--bordure);
+}
+body > footer a {
+  display: inline-block;
+  padding-block: 0.25rem;
+}
+body > footer ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}

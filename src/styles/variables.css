@@ -1,0 +1,31 @@
+:root {
+  /* Couleurs */
+  --fond: #fafbfc;
+  --surface: #f0f3f6;
+  --texte: #1b2430;
+  --texte-secondaire: #56616f;
+  --accent: #0f58b5;
+  --accent-survol: #0b4490;
+  --accent-clair: #e6eef9;
+  --bordure: #dde3ea;
+
+  /* Typographie : --police-texte et --police-mono viennent d'astro.config.mjs */
+  --taille-page: 2.25rem; /* 36 px */
+  --taille-section: 1.5rem; /* 24 px */
+  --taille-sous-titre: 1.1875rem; /* 19 px */
+  --taille-texte: 1.0625rem; /* 17 px */
+  --taille-petit: 0.9375rem; /* 15 px */
+  --taille-pastille: 0.8125rem; /* 13 px */
+
+  /* Largeurs */
+  --largeur-site: 60rem; /* 960 px */
+  --largeur-lecture: 36rem; /* 68 caractères au plus */
+
+  /* Espace entre deux grandes sections */
+  --entre-sections: 4.5rem; /* 72 px */
+
+  /* Formes */
+  --arrondi: 6px;
+  --arrondi-petit: 4px;
+  --transition: 150ms ease;
+}

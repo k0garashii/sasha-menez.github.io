@@ -317,7 +317,8 @@ for (const langue of ["fr", "en"]) {
       verifier("onglet", meta.titreOnglet, texteNet(chercher(construite, (n) => n.tag === "title")[0]));
       if (projet.carte) {
         const accueilConstruit = lirePage(langue === "fr" ? "" : "en");
-        visible(accueilConstruit, [meta.titreCarte, meta.resume], "l'accueil");
+        // La description n'est plus sur les cartes (décision de Sasha) : elle reste dans la liste des projets.
+        visible(accueilConstruit, [meta.titreCarte], "l'accueil");
         if (!chercher(accueilConstruit, (n) => n.tag === "img" && n.attrs.alt === meta.imageAlt).length) problemes.push("image de carte absente de l'accueil");
         visible(lirePage(langue === "fr" ? "projets" : "en/projects"), [meta.titreCarte, meta.resume], "la liste des projets");
       }

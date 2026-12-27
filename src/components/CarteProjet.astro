@@ -4,14 +4,103 @@ import { periode, type Langue } from "../i18n";
 import { adresse, type Projet } from "../projets";
 
 const { projet, langue } = Astro.props as { projet: Projet; langue: Langue };
-const { titre, titreCarte, resume, debut, fin, technos, image, imageAlt } = projet.data;
+const { titre, titreCarte, debut, fin, technos, image, imageAlt } = projet.data;
 const date = periode(langue, debut, fin);
+// Un logo presque carré serait coupé par le format 16:9 : il est affiché en entier.
+const entiere = image && image.width / image.height < 1.4;
 ---
 
-<article>
-  {image && <Image src={image} alt={imageAlt ?? ""} width={640} />}
-  {date && <p>{date}</p>}
-  <h3><a href={adresse(projet)}>{titreCarte ?? titre}</a></h3>
-  <p>{resume}</p>
-  <ul>{technos.slice(0, 3).map((techno) => <li>{techno}</li>)}</ul>
+<article class="carte">
+  {
+    image && (
+      <Image
+        class:list={["visuel", { entiere }]}
+        src={image}
+        alt={imageAlt ?? ""}
+        widths={[320, 480, 640, 960]}
+        sizes="(min-width: 56rem) 302px, (min-width: 36rem) calc(50vw - 38px), calc(100vw - 50px)"
+      />
+    )
+  }
+  <div class="texte">
+    {date && <p class="date">{date}</p>}
+    <h3><a href={adresse(projet)}>{titreCarte ?? titre}</a></h3>
+    <ul class="pastilles">{technos.slice(0, 3).map((techno) => <li>{techno}</li>)}</ul>
+  </div>
 </article>
+
+<style>
+  .carte {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--bordure);
+    border-radius: var(--arrondi);
+    transition: border-color var(--transition);
+  }
+  .carte:hover {
+    border-color: var(--accent);
+  }
+  .carte:has(a:focus-visible) {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  .visuel {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    /* Une image un peu trop haute est coupée en haut. */
+    object-position: bottom;
+    border-bottom: 1px solid var(--bordure);
+  }
+  .entiere {
+    object-fit: contain;
+    object-position: center;
+    background: #fff;
+  }
+
+  .texte {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 1rem;
+  }
+  .date {
+    color: var(--texte-secondaire);
+    font-family: var(--police-mono);
+    font-size: var(--taille-petit);
+  }
+  h3 a {
+    color: inherit;
+    text-decoration: none;
+    outline: none;
+  }
+  /* Toute la carte est cliquable, avec un seul lien. */
+  h3 a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+  .carte:hover h3 a {
+    color: var(--accent);
+  }
+
+  .pastilles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: auto;
+    padding: 0.5rem 0 0;
+    list-style: none;
+  }
+  .pastilles li {
+    padding: 0.125rem 0.5rem;
+    border-radius: var(--arrondi-petit);
+    background: var(--surface);
+    font-family: var(--police-mono);
+    font-size: var(--taille-pastille);
+  }
+</style>
