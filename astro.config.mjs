@@ -4,7 +4,8 @@ import remarkMath from "remark-math";
 import rehypeKatex from "rehype-katex";
 import images from "./scripts/images.mjs";
 import legendes from "./scripts/legendes.mjs";
-import pseudo from "./scripts/pseudo.mjs";
+import code from "./scripts/code.mjs";
+import videos from "./scripts/videos.mjs";
 
 const plex = (nom, cssVariable, fallbacks, graisses) => ({
   provider: fontProviders.local(),
@@ -31,14 +32,15 @@ export default defineConfig({
     plex("Mono", "--police-mono", ["Courier New", "monospace"], [400]),
   ],
   markdown: {
-    // Coloration du code : ajoutée avec le style des pages projet.
-    syntaxHighlight: false,
+    // Le code est coloré à la construction, sans JavaScript dans la page.
+    syntaxHighlight: { type: "shiki", excludeLangs: ["math", "pseudo"] },
+    shikiConfig: { theme: "github-light-high-contrast" },
     processor: unified({
       // Les guillemets et apostrophes des textes doivent rester tels quels.
       smartypants: false,
-      remarkPlugins: [remarkMath],
+      remarkPlugins: [remarkMath, videos],
       // KaTeX écrit aussi du MathML, pour les lecteurs d'écran.
-      rehypePlugins: [[rehypeKatex, { strict: "error" }], legendes, images, pseudo],
+      rehypePlugins: [[rehypeKatex, { strict: "error" }], legendes, images, code],
     }),
   },
 });

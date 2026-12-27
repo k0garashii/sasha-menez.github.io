@@ -92,7 +92,7 @@ function aplatir(n, c) {
   if (n.tag === "iframe") return bloc("video", `${n.attrs.title}|${n.attrs.src.match(/embed\/([\w-]+)/)[1]}`);
   // KaTeX écrit chaque formule deux fois : seul le MathML compte.
   if (classe(n, "katex-html")) return "";
-  if (classe(n, "pseudo")) return " ";
+  if (classe(n, "pseudo") || classe(n, "code-tete")) return " ";
   // Formule rendue par KaTeX : sa source LaTeX est gardée dans <annotation>.
   if (n.tag === "math") return formule(texteBrut(chercher(n, (e) => e.tag === "annotation")[0]));
   if (n.tag === "br") return "\n";
@@ -105,7 +105,8 @@ function aplatir(n, c) {
   }
   const dedans = n.enfants.map((e) => aplatir(e, c)).join("");
   const video = n.tag === "a" && n.attrs.href.match(/youtube\.com\/watch\?v=([\w-]+)/);
-  if (video) return bloc("video", `${dedans}|${video[1]}`);
+  // Page construite : le lien contient aussi l'image de la vidéo.
+  if (video) return bloc("video", `${texteNet(n)}|${video[1]}`);
   if (/^h[1-6]$/.test(n.tag)) return `\n⟦${n.tag}⟧ ${dedans}\n`;
   if (n.tag === "a" && !chercher(n, (e) => e.tag === "img").length) return `${dedans.trim()}⟦→${lien(n.attrs.href, c.langue, c.ancien)}⟧`;
   // Ancien site : le titre d'une étape et le texte d'une carte étaient séparés par le CSS.

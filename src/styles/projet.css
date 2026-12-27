@@ -37,9 +37,19 @@
 .menu-mobile li a:hover {
   color: var(--accent);
 }
-.menu li a[aria-current] {
+.menu li a[aria-current="location"] {
   background: var(--accent-clair);
   color: var(--accent);
+}
+/* EnigmaEngine : les pages du moteur, avec les sections de la page ouverte. */
+.projet nav li a[aria-current="page"] {
+  color: var(--accent);
+  font-weight: 600;
+}
+.projet nav li ul {
+  margin: 0 0 0.5rem 0.5rem;
+  padding: 0 0 0 0.5rem;
+  border-left: 1px solid var(--bordure);
 }
 /* Le texte des liens est aligné sur le titre ; leur fond déborde. */
 .menu {
@@ -88,6 +98,41 @@
   font-family: var(--police-mono);
   font-size: var(--taille-petit);
 }
+.surtitre {
+  color: var(--texte-secondaire);
+  font-size: var(--taille-petit);
+}
+.tete .surtitre {
+  margin-bottom: 0.25rem;
+}
+.chapo {
+  max-width: var(--largeur-lecture);
+  margin-top: 1rem;
+}
+.part {
+  width: fit-content;
+  padding: 0.125rem 0.5rem;
+  border-radius: var(--arrondi-petit);
+  background: var(--accent-clair);
+  color: var(--accent);
+  font-size: var(--taille-petit);
+}
+.tete .part {
+  margin-top: 1rem;
+}
+.tete .pastilles {
+  margin-top: 1rem;
+}
+.code-source {
+  margin-top: 1.5rem;
+}
+.tete :is(img, .agrandir) {
+  margin-top: 2rem;
+  border-radius: var(--arrondi);
+}
+.tete .agrandir img {
+  margin-top: 0;
+}
 .video-prevue {
   margin-top: 2rem;
   padding: 1.5rem;
@@ -108,12 +153,56 @@
   margin-top: 4rem;
   scroll-margin-top: 2rem;
 }
-.corps > h2:first-child {
+.corps > h3 {
+  margin-top: 2rem;
+  scroll-margin-top: 2rem;
+}
+.corps > h3 + p {
+  margin-top: 0.5rem;
+}
+.corps > h2 + h3 {
+  margin-top: 1.5rem;
+}
+/* Petit texte au-dessus d'un titre. */
+.corps > :is(.surtitre, .part) {
+  margin-top: 4rem;
+}
+.corps > :is(h2 + .part, .part + .surtitre) {
+  margin-top: 1.5rem;
+}
+.corps > .surtitre + h2 {
+  margin-top: 0.25rem;
+  scroll-margin-top: 4rem;
+}
+.corps > ul + .part {
+  margin-top: 2rem;
+}
+.corps > :first-child {
   margin-top: 3rem;
 }
-.corps > h3 {
-  margin-top: 2.5rem;
-  scroll-margin-top: 2rem;
+/* Accueil du moteur : à qui revient chaque page. */
+.corps li > br + em {
+  display: inline-block;
+  margin-top: 0.25rem;
+  padding: 0 0.5rem;
+  border-radius: var(--arrondi-petit);
+  background: var(--accent-clair);
+  color: var(--accent);
+  font-size: var(--taille-petit);
+  font-style: normal;
+}
+/* Téléchargement : même aspect que .bouton. */
+.corps a[href$=".zip"] {
+  display: inline-block;
+  padding: 0.5rem 1.5rem;
+  border-radius: var(--arrondi-petit);
+  background: var(--accent);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+}
+.corps a[href$=".zip"]:hover {
+  background: var(--accent-survol);
 }
 .corps :is(ul, ol) {
   padding-left: 1.5rem;
@@ -126,21 +215,29 @@
 }
 
 /* Les images prennent toute la colonne. */
-.corps > p:has(img),
+.corps > p:has(img, .video),
 .corps > figure {
   max-width: none;
 }
-.corps > p:has(img),
+.corps > p:has(img, .video),
 .corps > figure {
-  margin-block: 2rem;
+  margin: 2rem 0;
 }
-.corps img {
-  width: 100%;
+/* Une petite image n'est pas agrandie ; une image haute tient dans l'écran. */
+.projet :is(.tete, .corps) img:not(.video img) {
+  max-height: 85vh;
   border-radius: var(--arrondi);
+  object-fit: contain;
+  object-position: left;
+}
+.corps figcaption {
+  margin-top: 0.5rem;
+  color: var(--texte-secondaire);
+  font-size: var(--taille-petit);
 }
 .agrandir {
   display: block;
-  width: 100%;
+  max-width: 100%;
   padding: 0;
   border: 0;
   border-radius: var(--arrondi);
@@ -153,35 +250,205 @@
   overflow: auto hidden;
 }
 
-/* Pseudo-code, facultatif : voir scripts/pseudo.mjs */
-.corps > .pseudo {
+/* Code et pseudo-code : voir scripts/code.mjs */
+.corps > .code {
+  max-width: none;
   margin-block: 2rem;
-  margin-inline: 0;
   border: 1px solid var(--bordure);
   border-radius: var(--arrondi);
   background: var(--surface);
 }
-.pseudo figcaption {
-  padding: 0.5rem 1.5rem;
+.code-tete {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 2.75rem;
+  padding: 0.25rem 0.5rem 0.25rem 1.5rem;
   border-bottom: 1px solid var(--bordure);
   color: var(--texte-secondaire);
   font-size: var(--taille-petit);
 }
-.pseudo figcaption span {
+.pseudo .code-tete span {
   color: var(--texte);
   font-weight: 600;
 }
-.pseudo pre {
+.code-tete button {
+  padding: 0.25rem 1rem;
+  border: 0;
+  border-radius: var(--arrondi-petit);
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  cursor: pointer;
+  transition: background-color var(--transition);
+}
+.code-tete button:hover {
+  background: var(--accent-clair);
+}
+.code pre {
   margin: 0;
   padding: 1rem 1.5rem;
   overflow-x: auto;
+  /* Remplace le fond du thème de coloration. */
+  background: none !important;
   font-family: var(--police-mono);
   font-size: var(--taille-petit);
   line-height: 1.6;
   tab-size: 4;
 }
-.pseudo code {
-  font: inherit;
+.code pre:focus-visible {
+  outline-offset: -2px;
+}
+
+/* Code dans une phrase */
+.corps :not(pre) > code {
+  padding: 0.1em 0.3em;
+  border-radius: var(--arrondi-petit);
+  background: var(--surface);
+  font-size: 0.9em;
+  overflow-wrap: anywhere;
+}
+
+/* Encadrés et tableaux */
+.corps > blockquote {
+  margin: 2rem 0;
+  padding: 1rem 1.5rem;
+  border-radius: var(--arrondi);
+  background: var(--surface);
+}
+.corps blockquote code {
+  background: var(--fond);
+}
+.corps > table {
+  width: 100%;
+  margin-block: 1.5rem 2rem;
+  border-collapse: collapse;
+}
+.corps :is(th, td) {
+  padding: 0.5rem 1.5rem 0.5rem 0;
+  border-bottom: 1px solid var(--bordure);
+  text-align: left;
+  vertical-align: top;
+}
+.corps th {
+  font-weight: 600;
+}
+
+/* Vidéo : image, puis lecteur au clic */
+.video {
+  position: relative;
+  display: block;
+  color: var(--texte-secondaire);
+  font-size: var(--taille-petit);
+  text-decoration: none;
+}
+.video img,
+.video-lecteur {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: var(--arrondi);
+  object-fit: cover;
+}
+.video span {
+  display: block;
+  margin-top: 0.5rem;
+}
+.video:not(.video-ouverte)::before {
+  content: "";
+  position: absolute;
+  /* Au centre de l'image, sans compter le titre. */
+  top: calc((100% - 0.5rem - 1.65em) / 2);
+  left: 50%;
+  width: 4.5rem;
+  height: 4.5rem;
+  border-radius: 50%;
+  background: var(--accent);
+  translate: -50% -50%;
+  transition: background-color var(--transition);
+}
+.video:not(.video-ouverte)::after {
+  content: "";
+  position: absolute;
+  top: calc((100% - 0.5rem - 1.65em) / 2);
+  left: 50%;
+  width: 1.5rem;
+  height: 1.75rem;
+  background: #fff;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+  translate: -40% -50%;
+}
+.video:hover::before {
+  background: var(--accent-survol);
+}
+.video-ouverte {
+  text-decoration: underline;
+}
+
+/* Curseur du régime moteur (src/scripts/regime.ts) */
+.demo-regime {
+  margin-block: 2rem;
+  padding: 1.5rem;
+  border: 1px solid var(--bordure);
+  border-radius: var(--arrondi);
+}
+.regime-tete {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  font-weight: 600;
+}
+.regime-tete output {
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+.demo-regime input {
+  width: 100%;
+  margin: 1rem 0;
+  accent-color: var(--accent);
+}
+.regime-barres {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 0.5rem;
+  height: 8rem;
+}
+.regime-barres div {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 0;
+}
+.regime-barres span {
+  border-radius: 2px 2px 0 0;
+  background: var(--accent);
+}
+.regime-barres small {
+  flex: none;
+  padding-top: 0.25rem;
+  border-top: 1px solid var(--bordure);
+  color: var(--texte-secondaire);
+  font-family: var(--police-mono);
+  font-size: var(--taille-pastille);
+  text-align: center;
+}
+
+/* Précédent / Suivant, dans EnigmaEngine */
+.pages-moteur {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  margin-top: var(--entre-sections);
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--bordure);
+  color: var(--texte-secondaire);
+}
+.page-suivante {
+  margin-left: auto;
 }
 
 /* Image en grand */
@@ -228,8 +495,7 @@
     column-gap: 6vw;
     padding-inline: 4vw 0;
   }
-  body > header,
-  body > footer {
+  body:has(> .projet) > :is(header, footer) {
     max-width: none;
     padding-inline: 4vw;
   }

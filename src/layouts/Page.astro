@@ -1,4 +1,6 @@
 ---
+import "../styles/base.css";
+import { Font } from "astro:assets";
 import Entete from "../components/Entete.astro";
 import PiedDePage from "../components/PiedDePage.astro";
 import type { Langue } from "../i18n";
@@ -19,7 +21,8 @@ const { langue, titre, description, autreAdresse } = Astro.props;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{titre}</title>
     {description && <meta name="description" content={description} />}
-    <slot name="tete" />
+    <Font cssVariable="--police-texte" preload />
+    <Font cssVariable="--police-mono" preload />
   </head>
   <body>
     <Entete langue={langue} autreAdresse={autreAdresse} />

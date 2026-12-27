@@ -1,8 +1,7 @@
 ---
 import "katex/dist/katex.min.css";
-import "../styles/base.css";
 import "../styles/projet.css";
-import { Font, Image } from "astro:assets";
+import { Image } from "astro:assets";
 import { render } from "astro:content";
 import MenuProjet from "../components/MenuProjet.astro";
 import SommaireProjet from "../components/SommaireProjet.astro";
@@ -32,10 +31,6 @@ const autreProjet = await projetSuivant(projet, langue);
 ---
 
 <Page langue={langue} titre={d.titreOnglet} description={d.description} autreAdresse={await traduction(projet)}>
-  <Fragment slot="tete">
-    <Font cssVariable="--police-texte" preload />
-    <Font cssVariable="--police-mono" preload />
-  </Fragment>
   <div class="projet">
     <MenuProjet projet={projet} langue={langue} titres={headings} />
     {/* Sur mobile, ce bloc remplace le menu de gauche. */}
@@ -46,8 +41,9 @@ const autreProjet = await projetSuivant(projet, langue);
         <SommaireProjet projet={projet} langue={langue} titres={headings} />
       </details>
     </nav>
-    <main data-agrandir={t.agrandir} data-fermer={t.fermer}>
+    <main data-agrandir={t.agrandir} data-fermer={t.fermer} data-copie={t.copie}>
       <div class="tete" data-tete>
+        {d.surtitre && <p class="surtitre">{d.surtitre}</p>}
         <h1>{d.titre}</h1>
         {
           (dates || infos.length > 0 || technos) && (
@@ -58,22 +54,21 @@ const autreProjet = await projetSuivant(projet, langue);
             </p>
           )
         }
-        {d.surtitre && <p>{d.surtitre}</p>}
-        {d.part && <p>{d.part}</p>}
-        {d.chapo && <p>{d.chapo}</p>}
-        {d.etiquettes.length > 0 && <ul>{d.etiquettes.map((e) => <li>{e}</li>)}</ul>}
-        {d.github && <p><a class="bouton" href={d.github}>{t.voirCode}</a></p>}
+        {d.chapo && <p class="chapo">{d.chapo}</p>}
+        {d.part && <p class="part">{d.part}</p>}
+        {d.etiquettes.length > 0 && <ul class="pastilles">{d.etiquettes.map((e) => <li>{e}</li>)}</ul>}
+        {d.github && <p class="code-source"><a class="bouton" href={d.github}>{t.voirCode}</a></p>}
         {d.videoPrevue && <p class="video-prevue">{t.videoAVenir}</p>}
-        {montrerImage && <Image src={image} alt={d.imagePageAlt ?? d.imageAlt ?? ""} width={1200} />}
+        {montrerImage && <Image src={image} alt={d.imagePageAlt ?? d.imageAlt ?? ""} widths={[480, 768, 1080, 1600]} sizes="(min-width: 56rem) 60vw, calc(100vw - 48px)" loading="eager" />}
       </div>
       <div class="corps" data-corps>
         <Content />
       </div>
       {
         moteur.length > 0 && (
-          <nav aria-label={t.pagesMoteur}>
+          <nav class="pages-moteur" aria-label={t.pagesMoteur}>
             {precedent && <p>← {t.precedent} <a href={adresse(precedent)}>{precedent.data.titre}</a></p>}
-            {suivant && <p>{t.suivant} <a href={adresse(suivant)}>{suivant.data.titre}</a> →</p>}
+            {suivant && <p class="page-suivante">{t.suivant} <a href={adresse(suivant)}>{suivant.data.titre}</a> →</p>}
           </nav>
         )
       }

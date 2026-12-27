@@ -1,9 +1,9 @@
 ---
-import Projet from "../../layouts/ProjetBrut.astro";
+import Projet from "../../layouts/Projet.astro";
 import { chemin, pagesProjet } from "../../projets";
 
 export async function getStaticPaths() {
-  return (await pagesProjet("fr")).filter((p) => p.data.cle !== "vagues").map((projet) => ({ params: { chemin: chemin(projet) }, props: { projet } }));
+  return (await pagesProjet("fr")).map((projet) => ({ params: { chemin: chemin(projet) }, props: { projet } }));
 }
 const { projet } = Astro.props;
 ---

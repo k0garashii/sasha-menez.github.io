@@ -71,6 +71,38 @@ a:hover {
   border-radius: var(--arrondi-petit);
 }
 
+/* Bouton principal */
+.bouton {
+  display: inline-block;
+  padding: 0.5rem 1.5rem;
+  border-radius: var(--arrondi-petit);
+  background: var(--accent);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color var(--transition);
+}
+.bouton:hover {
+  background: var(--accent-survol);
+  color: #fff;
+}
+
+/* Pastilles */
+.pastilles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0;
+  list-style: none;
+}
+.pastilles li {
+  padding: 0.125rem 0.5rem;
+  border-radius: var(--arrondi-petit);
+  background: var(--surface);
+  font-family: var(--police-mono);
+  font-size: var(--taille-pastille);
+}
+
 /* En-tête, contenu et footer : même largeur, mêmes marges. */
 body > header,
 body > main,
@@ -140,6 +172,41 @@ body > footer ul {
   list-style: none;
 }
 
+/* Mouvement : rien ne bouge si le visiteur a demandé moins d'animations. */
+@media (prefers-reduced-motion: no-preference) {
+  /* Un lien vers un titre fait défiler la page jusqu'à lui. */
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* À l'ouverture d'une page, un voile de la couleur du fond descend et la découvre
+     du haut vers le bas. L'en-tête reste affiché au-dessus. */
+  body > header {
+    position: relative;
+    z-index: 2;
+  }
+  body::after {
+    content: "";
+    position: fixed;
+    z-index: 1;
+    inset: 0 0 auto;
+    height: 150vh;
+    background: linear-gradient(transparent, var(--fond) 50vh);
+    pointer-events: none;
+    visibility: hidden;
+    animation: decouvrir 300ms cubic-bezier(0.3, 0, 0.4, 1);
+  }
+  @keyframes decouvrir {
+    from {
+      transform: translateY(-50vh);
+      visibility: visible;
+    }
+    to {
+      transform: translateY(100vh);
+      visibility: visible;
+    }
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   * {
     transition: none !important;

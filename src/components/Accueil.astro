@@ -1,6 +1,5 @@
 ---
-import "../styles/base.css";
-import { Font, Image } from "astro:assets";
+import { Image } from "astro:assets";
 import { getEntry, render } from "astro:content";
 import photo from "../assets/ImageMoi.JPG";
 import CarteProjet from "./CarteProjet.astro";
@@ -22,11 +21,6 @@ const projets = (await listeProjets(langue)).slice(0, 6);
   description={d.description}
   autreAdresse={ADRESSES[langue === "fr" ? "en" : "fr"].accueil}
 >
-  {/* Étape 3 : style sur l'accueil seulement. À déplacer dans Page.astro à l'étape 5. */}
-  <Fragment slot="tete">
-    <Font cssVariable="--police-texte" preload />
-    <Font cssVariable="--police-mono" preload />
-  </Fragment>
   <main>
     <section class="presentation">
       <Image class="photo" src={photo} alt={d.photoAlt!} width={160} height={160} densities={[1, 2]} loading="eager" fetchpriority="high" />
@@ -111,18 +105,7 @@ const projets = (await listeProjets(langue)).slice(0, 6);
     padding-block: 0.25rem;
   }
   .actions .bouton {
-    display: inline-block;
-    padding: 0.5rem 1.5rem;
-    border-radius: var(--arrondi-petit);
-    background: var(--accent);
-    color: #fff;
-    font-weight: 600;
-    text-decoration: none;
-    transition: background-color var(--transition);
-  }
-  .bouton:hover {
-    background: var(--accent-survol);
-    color: #fff;
+    padding-block: 0.5rem;
   }
 
   .parcours {
