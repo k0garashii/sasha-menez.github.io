@@ -1,0 +1,9 @@
+---
+// Étape 4 : seule page projet mise en forme. À supprimer à l'étape 5 ([...chemin].astro suffira).
+import Projet from "../../../layouts/Projet.astro";
+import { pagesProjet } from "../../../projets";
+
+const projet = (await pagesProjet("en")).find((p) => p.data.cle === "vagues")!;
+---
+
+<Projet projet={projet} langue="en" />

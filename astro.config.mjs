@@ -2,7 +2,9 @@ import { defineConfig, fontProviders } from "astro/config";
 import { unified } from "@astrojs/markdown-remark";
 import remarkMath from "remark-math";
 import rehypeKatex from "rehype-katex";
+import images from "./scripts/images.mjs";
 import legendes from "./scripts/legendes.mjs";
+import pseudo from "./scripts/pseudo.mjs";
 
 const plex = (nom, cssVariable, fallbacks, graisses) => ({
   provider: fontProviders.local(),
@@ -35,8 +37,8 @@ export default defineConfig({
       // Les guillemets et apostrophes des textes doivent rester tels quels.
       smartypants: false,
       remarkPlugins: [remarkMath],
-      // MathML : lisible sans CSS.
-      rehypePlugins: [[rehypeKatex, { output: "mathml", strict: "error" }], legendes],
+      // KaTeX écrit aussi du MathML, pour les lecteurs d'écran.
+      rehypePlugins: [[rehypeKatex, { strict: "error" }], legendes, images, pseudo],
     }),
   },
 });

@@ -19,7 +19,7 @@
 
   /* Largeurs */
   --largeur-site: 60rem; /* 960 px */
-  --largeur-lecture: 36rem; /* 68 caractères au plus */
+  --largeur-lecture: 54rem; /* limite du texte sur les très grands écrans */
 
   /* Espace entre deux grandes sections */
   --entre-sections: 4.5rem; /* 72 px */

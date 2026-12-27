@@ -90,6 +90,9 @@ function aplatir(n, c) {
   }
   if (["svg", "script", "style", "input"].includes(n.tag)) return " ";
   if (n.tag === "iframe") return bloc("video", `${n.attrs.title}|${n.attrs.src.match(/embed\/([\w-]+)/)[1]}`);
+  // KaTeX écrit chaque formule deux fois : seul le MathML compte.
+  if (classe(n, "katex-html")) return "";
+  if (classe(n, "pseudo")) return " ";
   // Formule rendue par KaTeX : sa source LaTeX est gardée dans <annotation>.
   if (n.tag === "math") return formule(texteBrut(chercher(n, (e) => e.tag === "annotation")[0]));
   if (n.tag === "br") return "\n";
@@ -161,6 +164,8 @@ function markdown(texte) {
       i++;
       const code = prendre((x) => x !== "```");
       i++;
+      // Le pseudo-code est un ajout de Sasha : il n'existe pas sur l'ancien site.
+      if (l.startsWith("```pseudo")) continue;
       html.push(`<pre><code>${code.join("\n").replace(/&/g, "&amp;").replace(/</g, "&lt;")}</code></pre>`);
     } else if (l === "$$") {
       i++;

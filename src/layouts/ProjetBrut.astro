@@ -1,0 +1,55 @@
+---
+// Étape 4 : pages pas encore mises en forme. À supprimer à l'étape 5.
+import "katex/dist/katex.min.css";
+import { Image } from "astro:assets";
+import { render } from "astro:content";
+import MenuProjet from "../components/MenuProjet.astro";
+import Page from "./Page.astro";
+import { periode, TEXTES, type Langue } from "../i18n";
+import { adresse, estPageMoteur, pagesMoteur, traduction, type Projet } from "../projets";
+
+const { projet, langue } = Astro.props as { projet: Projet; langue: Langue };
+const { Content, headings } = await render(projet);
+const d = projet.data;
+const t = TEXTES[langue];
+const infos = [d.datesSurLaPage && periode(langue, d.debut, d.fin), d.equipe, d.duree, d.technos.join(", ")].filter(Boolean);
+
+// Image principale : seulement si le texte ne contient ni vidéo ni cette même image.
+const image = d.imagePage ?? d.image;
+const corps = projet.body ?? "";
+const nomImage = image?.src.split("/").pop()!.split(/[.?]/)[0];
+const montrerImage = image && !corps.includes("youtube.com/watch") && !corps.includes(`/${nomImage}.`);
+
+const moteur = estPageMoteur(projet) ? await pagesMoteur(langue) : [];
+const rang = moteur.findIndex((p) => p.id === projet.id);
+const precedent = moteur[rang - 1];
+const suivant = moteur[rang + 1];
+---
+
+<Page langue={langue} titre={d.titreOnglet} description={d.description} autreAdresse={await traduction(projet)}>
+  <MenuProjet projet={projet} langue={langue} titres={headings} />
+  <main>
+    <div data-tete>
+      <h1>{d.titre}</h1>
+      {infos.length > 0 && <p>{infos.join(" · ")}</p>}
+      {d.surtitre && <p>{d.surtitre}</p>}
+      {d.part && <p>{d.part}</p>}
+      {d.chapo && <p>{d.chapo}</p>}
+      {d.etiquettes.length > 0 && <ul>{d.etiquettes.map((e) => <li>{e}</li>)}</ul>}
+      {d.github && <p><a href={d.github}>{t.voirCode}</a></p>}
+      {d.videoPrevue && <p>{t.videoAVenir}</p>}
+      {montrerImage && <Image src={image} alt={d.imagePageAlt ?? d.imageAlt ?? ""} width={1200} />}
+    </div>
+    <div data-corps>
+      <Content />
+    </div>
+    {
+      moteur.length > 0 && (
+        <nav aria-label={t.pagesMoteur}>
+          {precedent && <p>← {t.precedent} <a href={adresse(precedent)}>{precedent.data.titre}</a></p>}
+          {suivant && <p>{t.suivant} <a href={adresse(suivant)}>{suivant.data.titre}</a> →</p>}
+        </nav>
+      )
+    }
+  </main>
+</Page>

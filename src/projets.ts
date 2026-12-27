@@ -25,6 +25,13 @@ export async function pagesMoteur(langue: Langue) {
   return (await pagesProjet(langue)).filter(estPageMoteur).sort((a, b) => a.data.ordre! - b.data.ordre!);
 }
 
+/** Le projet qui suit dans la liste ; une page du moteur compte comme le moteur entier. */
+export async function projetSuivant(p: Projet, langue: Langue) {
+  const projets = await listeProjets(langue);
+  const cle = estPageMoteur(p) ? MOTEUR : p.data.cle;
+  return projets[(projets.findIndex((q) => q.data.cle === cle) + 1) % projets.length];
+}
+
 export async function traduction(p: Projet) {
   const autre: Langue = p.id.startsWith("fr/") ? "en" : "fr";
   const page = (await pagesProjet(autre)).find((q) => q.data.cle === p.data.cle);

@@ -1,16 +1,22 @@
 ---
-import { Image } from "astro:assets";
+import "katex/dist/katex.min.css";
+import "../styles/base.css";
+import "../styles/projet.css";
+import { Font, Image } from "astro:assets";
 import { render } from "astro:content";
 import MenuProjet from "../components/MenuProjet.astro";
+import SommaireProjet from "../components/SommaireProjet.astro";
 import Page from "./Page.astro";
-import { periode, TEXTES, type Langue } from "../i18n";
-import { adresse, estPageMoteur, pagesMoteur, traduction, type Projet } from "../projets";
+import { ADRESSES, periode, TEXTES, type Langue } from "../i18n";
+import { adresse, estPageMoteur, pagesMoteur, projetSuivant, traduction, type Projet } from "../projets";
 
 const { projet, langue } = Astro.props as { projet: Projet; langue: Langue };
 const { Content, headings } = await render(projet);
 const d = projet.data;
 const t = TEXTES[langue];
-const infos = [d.datesSurLaPage && periode(langue, d.debut, d.fin), d.equipe, d.duree, d.technos.join(", ")].filter(Boolean);
+const dates = d.datesSurLaPage && periode(langue, d.debut, d.fin);
+const infos = [d.equipe, d.duree].filter(Boolean);
+const technos = d.technos.join(", ");
 
 // Image principale : seulement si le texte ne contient ni vidéo ni cette même image.
 const image = d.imagePage ?? d.image;
@@ -22,32 +28,62 @@ const moteur = estPageMoteur(projet) ? await pagesMoteur(langue) : [];
 const rang = moteur.findIndex((p) => p.id === projet.id);
 const precedent = moteur[rang - 1];
 const suivant = moteur[rang + 1];
+const autreProjet = await projetSuivant(projet, langue);
 ---
 
 <Page langue={langue} titre={d.titreOnglet} description={d.description} autreAdresse={await traduction(projet)}>
-  <MenuProjet projet={projet} langue={langue} titres={headings} />
-  <main>
-    <div data-tete>
-      <h1>{d.titre}</h1>
-      {infos.length > 0 && <p>{infos.join(" · ")}</p>}
-      {d.surtitre && <p>{d.surtitre}</p>}
-      {d.part && <p>{d.part}</p>}
-      {d.chapo && <p>{d.chapo}</p>}
-      {d.etiquettes.length > 0 && <ul>{d.etiquettes.map((e) => <li>{e}</li>)}</ul>}
-      {d.github && <p><a href={d.github}>{t.voirCode}</a></p>}
-      {d.videoPrevue && <p>{t.videoAVenir}</p>}
-      {montrerImage && <Image src={image} alt={d.imagePageAlt ?? d.imageAlt ?? ""} width={1200} />}
-    </div>
-    <div data-corps>
-      <Content />
-    </div>
-    {
-      moteur.length > 0 && (
-        <nav aria-label={t.pagesMoteur}>
-          {precedent && <p>← {t.precedent} <a href={adresse(precedent)}>{precedent.data.titre}</a></p>}
-          {suivant && <p>{t.suivant} <a href={adresse(suivant)}>{suivant.data.titre}</a> →</p>}
-        </nav>
-      )
-    }
-  </main>
+  <Fragment slot="tete">
+    <Font cssVariable="--police-texte" preload />
+    <Font cssVariable="--police-mono" preload />
+  </Fragment>
+  <div class="projet">
+    <MenuProjet projet={projet} langue={langue} titres={headings} />
+    {/* Sur mobile, ce bloc remplace le menu de gauche. */}
+    <nav class="menu-mobile" aria-label={t.menuProjet}>
+      <p><a href={ADRESSES[langue].accueil}>← {t.accueil}</a></p>
+      <details>
+        <summary>{t.sommaire}</summary>
+        <SommaireProjet projet={projet} langue={langue} titres={headings} />
+      </details>
+    </nav>
+    <main data-agrandir={t.agrandir} data-fermer={t.fermer}>
+      <div class="tete" data-tete>
+        <h1>{d.titre}</h1>
+        {
+          (dates || infos.length > 0 || technos) && (
+            <p class="infos">
+              {dates && <span class="dates">{dates}</span>}
+              {infos.map((info, i) => <>{(dates || i > 0) && " · "}<span>{info}</span></>)}
+              {technos && <>{(dates || infos.length > 0) && " · "}{technos}</>}
+            </p>
+          )
+        }
+        {d.surtitre && <p>{d.surtitre}</p>}
+        {d.part && <p>{d.part}</p>}
+        {d.chapo && <p>{d.chapo}</p>}
+        {d.etiquettes.length > 0 && <ul>{d.etiquettes.map((e) => <li>{e}</li>)}</ul>}
+        {d.github && <p><a class="bouton" href={d.github}>{t.voirCode}</a></p>}
+        {d.videoPrevue && <p class="video-prevue">{t.videoAVenir}</p>}
+        {montrerImage && <Image src={image} alt={d.imagePageAlt ?? d.imageAlt ?? ""} width={1200} />}
+      </div>
+      <div class="corps" data-corps>
+        <Content />
+      </div>
+      {
+        moteur.length > 0 && (
+          <nav aria-label={t.pagesMoteur}>
+            {precedent && <p>← {t.precedent} <a href={adresse(precedent)}>{precedent.data.titre}</a></p>}
+            {suivant && <p>{t.suivant} <a href={adresse(suivant)}>{suivant.data.titre}</a> →</p>}
+          </nav>
+        )
+      }
+      <p class="suivant-mobile">
+        {t.projetSuivant} <a href={adresse(autreProjet)}>{autreProjet.data.titreCarte ?? autreProjet.data.titre}</a>
+      </p>
+    </main>
+  </div>
 </Page>
+
+<script>
+  import "../scripts/projet.ts";
+</script>

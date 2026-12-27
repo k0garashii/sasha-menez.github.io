@@ -8,7 +8,7 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "astro build --force",
     "preview": "astro preview",
     "controle": "node scripts/controle-textes.mjs",
     "controle:site": "node scripts/controle-textes.mjs --site"
@@ -16,6 +16,7 @@
   "dependencies": {
     "@astrojs/markdown-remark": "7.4.0",
     "astro": "7.4.1",
+    "katex": "0.16.47",
     "rehype-katex": "7.0.1",
     "remark-math": "6.0.0"
   }

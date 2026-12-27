@@ -1,0 +1,31 @@
+---
+import type { MarkdownHeading } from "astro";
+import type { Langue } from "../i18n";
+import { adresse, estPageMoteur, pagesMoteur, type Projet } from "../projets";
+
+interface Props {
+  projet: Projet;
+  langue: Langue;
+  titres: MarkdownHeading[];
+}
+const { projet, langue, titres } = Astro.props;
+const sections = titres.filter((h) => h.depth === 2);
+const moteur = estPageMoteur(projet) ? await pagesMoteur(langue) : [];
+---
+
+{
+  moteur.length > 0 ? (
+    <ul>
+      {moteur.map((page) => (
+        <li>
+          <a href={adresse(page)} aria-current={page.id === projet.id ? "page" : undefined}>{page.data.titre}</a>
+          {page.id === projet.id && sections.length > 0 && (
+            <ul>{sections.map((s) => <li><a href={`#${s.slug}`}>{s.text}</a></li>)}</ul>
+          )}
+        </li>
+      ))}
+    </ul>
+  ) : (
+    <ul>{sections.map((s) => <li><a href={`#${s.slug}`}>{s.text}</a></li>)}</ul>
+  )
+}
