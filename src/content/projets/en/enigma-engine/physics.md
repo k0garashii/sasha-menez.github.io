@@ -121,7 +121,7 @@ float GetSpeed() const;   // km/h
 int   GetCurrentGear();
 ```
 
-> The RPM returned by `GetRPM()` directly drives the engine sound: see the [Audio](/en/projects/enigma-engine/audio/) page.
+> The RPM returned by `GetRPM()` directly drives the engine sound: see the [Audio](/projects/enigma-engine/audio/) page.
 
 <p class="surtitre">Hindsight</p>
 

@@ -1,0 +1,56 @@
+/* Les liens de tout le site : un style commun, et un emoji pour les liens de navigation et de contact.
+   L'emoji est ajouté ici, et non dans les textes : les lecteurs d'écran ne le lisent pas. */
+
+/* --- Emojis, selon l'adresse du lien --- */
+a:is([href="/fr/projets/"], [href="/projects/"]) { --emoji: "🗂️"; }
+a:is([href="/fr/a-propos/"], [href="/about/"]) { --emoji: "👋"; }
+a[hreflang] { --emoji: "🌐"; }
+a[href^="mailto:"] { --emoji: "✉️"; }
+a[href*="linkedin.com"] { --emoji: "💼"; }
+a[href*="github.com"] { --emoji: "💻"; }
+a[href$=".pdf"] { --emoji: "📄"; }
+
+/* Seulement dans le menu du haut, le bas de page et les boutons de l'accueil :
+   ni devant les titres de projets, ni dans le contenu des pages. */
+:is(body > header li, body > footer, .actions, .tous) a::before {
+  /* Espace insécable : l'emoji reste collé au premier mot. */
+  --espace: "\a0";
+  content: var(--emoji) var(--espace);
+  font-family: "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif;
+  font-size: 0.9em;
+  font-weight: 400;
+  line-height: 1;
+}
+@supports (content: "a" / "") {
+  :is(body > header li, body > footer, .actions, .tous) a::before {
+    content: var(--emoji) var(--espace) / "";
+  }
+}
+
+/* --- Style --- */
+a {
+  color: var(--accent);
+  text-decoration: none;
+  transition:
+    color var(--transition),
+    background-color var(--transition),
+    border-color var(--transition);
+}
+a:hover {
+  color: var(--accent-survol);
+}
+
+/* Pastille : tous les liens, sauf les boutons, les vidéos, les menus, les titres et les cartes. */
+a:where(:not(.bouton, .video, [href$=".zip"], body > header a, .projet nav li a, h3 a, .cliquable .titre a, .aussi a)) {
+  padding: 0.1em 0.45em;
+  border: 1px solid var(--bordure);
+  border-radius: var(--arrondi-petit);
+  background: var(--surface);
+  /* Un lien coupé en fin de ligne garde ses bords. */
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+a:where(:not(.bouton, .video, [href$=".zip"], body > header a, .projet nav li a, h3 a, .cliquable .titre a, .aussi a)):hover {
+  border-color: var(--accent);
+  background: var(--accent-clair);
+}

@@ -7,9 +7,10 @@ export const LIENS = {
   cv: "/CV_Sasha_Menez.pdf",
 };
 
+/** L'anglais est la langue par défaut, à la racine du site. */
 export const ADRESSES = {
-  fr: { accueil: "/", projets: "/projets/", aPropos: "/a-propos/" },
-  en: { accueil: "/en/", projets: "/en/projects/", aPropos: "/en/about/" },
+  fr: { accueil: "/fr/", projets: "/fr/projets/", aPropos: "/fr/a-propos/" },
+  en: { accueil: "/", projets: "/projects/", aPropos: "/about/" },
 };
 
 // Uniquement les textes d'interface. Le contenu est dans src/content.
@@ -22,7 +23,11 @@ export const TEXTES = {
     autreLangue: "EN",
     autreLangueLong: "EN, English version",
     menuPrincipal: "Menu principal",
+    themeClair: "Passer au thème clair",
+    themeSombre: "Passer au thème sombre",
     parcours: "Parcours",
+    actuellement: "Actuellement",
+    aussi: "Aussi",
     derniersProjets: "Derniers projets",
     tousLesProjets: "Tous les projets",
     voirCode: "Voir le code sur GitHub",
@@ -46,7 +51,11 @@ export const TEXTES = {
     autreLangue: "FR",
     autreLangueLong: "FR, version française",
     menuPrincipal: "Main menu",
+    themeClair: "Switch to light theme",
+    themeSombre: "Switch to dark theme",
     parcours: "Background",
+    actuellement: "Currently",
+    aussi: "Also",
     derniersProjets: "Latest projects",
     tousLesProjets: "All projects",
     voirCode: "View the code on GitHub",

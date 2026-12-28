@@ -16,7 +16,7 @@ const suivant = await projetSuivant(projet, langue);
 ---
 
 <nav class="menu" aria-label={t.menuProjet}>
-  <p><a href={ADRESSES[langue].accueil}>← {t.accueil}</a></p>
+  <p><a href={ADRESSES[langue].accueil}>{t.accueil}</a></p>
   <p class="menu-titre">{data.titreCarte ?? data.titre}</p>
   <SommaireProjet projet={projet} langue={langue} titres={titres} />
   <p class="menu-suivant">{t.projetSuivant} <a href={adresse(suivant)}>{suivant.data.titreCarte ?? suivant.data.titre}</a></p>

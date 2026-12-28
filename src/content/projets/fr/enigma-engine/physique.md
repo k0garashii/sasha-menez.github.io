@@ -122,7 +122,7 @@ float GetSpeed() const;   // km/h
 int   GetCurrentGear();
 ```
 
-> Le régime renvoyé par `GetRPM()` alimente directement le son moteur : voir la page [Audio](/projets/enigma-engine/audio/).
+> Le régime renvoyé par `GetRPM()` alimente directement le son moteur : voir la page [Audio](/fr/projets/enigma-engine/audio/).
 
 <p class="surtitre">Recul</p>
 

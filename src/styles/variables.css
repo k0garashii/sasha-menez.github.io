@@ -1,5 +1,23 @@
+/* Thème sombre, par défaut */
 :root {
-  /* Couleurs */
+  color-scheme: dark;
+  --fond: #121314;
+  --surface: #1d1f21;
+  --texte: #e4e6e8;
+  --texte-secondaire: #a2a8af;
+  --accent: #84b4f7;
+  --accent-survol: #b0cffb;
+  --accent-clair: #212c3b;
+  --bordure: #323539;
+  --ligne-titre: #565b62;
+  /* Fond des boutons, sous un texte blanc */
+  --bouton: #1f62bd;
+  --bouton-survol: #2a70cf;
+}
+
+/* Thème clair, choisi avec le bouton de l'en-tête */
+:root[data-theme="clair"] {
+  color-scheme: light;
   --fond: #fafbfc;
   --surface: #f0f3f6;
   --texte: #1b2430;
@@ -8,10 +26,16 @@
   --accent-survol: #0b4490;
   --accent-clair: #e6eef9;
   --bordure: #dde3ea;
+  --ligne-titre: #a9b4c1;
+  --bouton: #0f58b5;
+  --bouton-survol: #0b4490;
+}
 
+:root {
   /* Typographie : --police-texte et --police-mono viennent d'astro.config.mjs */
   --taille-page: 2.25rem; /* 36 px */
   --taille-section: 1.5rem; /* 24 px */
+  --taille-section-projet: 1.75rem; /* 28 px */
   --taille-sous-titre: 1.1875rem; /* 19 px */
   --taille-texte: 1.0625rem; /* 17 px */
   --taille-petit: 0.9375rem; /* 15 px */

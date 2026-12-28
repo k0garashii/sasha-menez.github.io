@@ -28,7 +28,6 @@
   padding: 0.5rem;
   border-radius: var(--arrondi-petit);
   color: var(--texte);
-  text-decoration: none;
   transition:
     color var(--transition),
     background-color var(--transition);
@@ -58,6 +57,10 @@
 .menu > p {
   padding-inline: 0.5rem;
 }
+/* La bordure du lien reste entière en haut du menu. */
+:is(.menu, .menu-mobile) > p > a {
+  display: inline-block;
+}
 .menu :focus-visible {
   outline-offset: -2px;
 }
@@ -67,7 +70,8 @@
 }
 .menu-suivant a {
   display: block;
-  margin-top: 0.25rem;
+  width: fit-content;
+  margin-top: 0.5rem;
 }
 
 /* Sommaire, sur mobile */
@@ -149,9 +153,17 @@
 .corps > * + * {
   margin-top: 1rem;
 }
+/* Titre de section : plus grand, avec une ligne sur toute la largeur du contenu. */
 .corps > h2 {
+  max-width: none;
   margin-top: 4rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--ligne-titre);
+  font-size: var(--taille-section-projet);
   scroll-margin-top: 2rem;
+}
+.corps > h2 + * {
+  margin-top: 1.5rem;
 }
 .corps > h3 {
   margin-top: 2rem;
@@ -180,29 +192,98 @@
 .corps > :first-child {
   margin-top: 3rem;
 }
-/* Accueil du moteur : à qui revient chaque page. */
-.corps li > br + em {
+/* Sous-tâches en cartes, 3 par ligne au maximum : voir scripts/cartes.mjs */
+.corps > .sous-taches {
+  --espace-cartes: 1rem;
+  --colonnes: 3;
+  display: grid;
+  /* « - 1px » évite qu'un arrondi fasse passer la troisième carte à la ligne. */
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(max(min(14rem, 100%), (100% - (var(--colonnes) - 1) * var(--espace-cartes)) / var(--colonnes) - 1px), 1fr)
+  );
+  gap: var(--espace-cartes);
+  max-width: none;
+  margin-block: 1.5rem;
+  padding: 0;
+  list-style: none;
+}
+/* Quatre cartes : deux lignes de deux. */
+.sous-taches:has(> :nth-child(4):last-child) {
+  --colonnes: 2 !important;
+}
+.sous-tache {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin: 0 !important;
+  padding: 1rem;
+  border: 1px solid var(--bordure);
+  border-radius: var(--arrondi);
+  background: var(--surface);
+  line-height: 1.5;
+  transition: border-color var(--transition);
+}
+.sous-tache h3,
+.sous-tache .titre {
+  font-size: var(--taille-texte);
+  font-weight: 600;
+  line-height: 1.3;
+}
+.sous-tache p:not(.titre) {
+  font-size: var(--taille-petit);
+}
+.sous-tache :is(code, p:not(.titre) a:not(:hover)) {
+  background: var(--fond);
+}
+/* « Titre : texte » : le titre a sa ligne, et le texte commence par une majuscule. */
+.deux-points {
+  position: absolute;
+  clip-path: inset(50%);
+}
+.sous-tache .texte::first-letter {
+  text-transform: uppercase;
+}
+/* À qui revient le travail, en bas de la carte */
+.statut {
+  margin-top: auto;
+}
+.statut em {
   display: inline-block;
-  margin-top: 0.25rem;
   padding: 0 0.5rem;
   border-radius: var(--arrondi-petit);
   background: var(--accent-clair);
   color: var(--accent);
-  font-size: var(--taille-petit);
   font-style: normal;
+}
+/* Toute la carte est cliquable, avec un seul lien. */
+.cliquable .titre a {
+  outline: none;
+}
+.cliquable .titre a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.cliquable:hover {
+  border-color: var(--accent);
+}
+.cliquable:has(a:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
 }
 /* Téléchargement : même aspect que .bouton. */
 .corps a[href$=".zip"] {
   display: inline-block;
   padding: 0.5rem 1.5rem;
   border-radius: var(--arrondi-petit);
-  background: var(--accent);
+  background: var(--bouton);
   color: #fff;
   font-weight: 600;
-  text-decoration: none;
 }
 .corps a[href$=".zip"]:hover {
-  background: var(--accent-survol);
+  background: var(--bouton-survol);
 }
 .corps :is(ul, ol) {
   padding-left: 1.5rem;
@@ -290,12 +371,17 @@
   margin: 0;
   padding: 1rem 1.5rem;
   overflow-x: auto;
-  /* Remplace le fond du thème de coloration. */
-  background: none !important;
   font-family: var(--police-mono);
   font-size: var(--taille-petit);
   line-height: 1.6;
   tab-size: 4;
+}
+/* Coloration : astro.config.mjs donne une couleur par thème. */
+.code pre span {
+  color: var(--shiki-dark);
+}
+[data-theme="clair"] .code pre span {
+  color: var(--shiki-light);
 }
 .code pre:focus-visible {
   outline-offset: -2px;
@@ -317,7 +403,7 @@
   border-radius: var(--arrondi);
   background: var(--surface);
 }
-.corps blockquote code {
+.corps blockquote :is(code, a:not(:hover)) {
   background: var(--fond);
 }
 .corps > table {
@@ -341,7 +427,6 @@
   display: block;
   color: var(--texte-secondaire);
   font-size: var(--taille-petit);
-  text-decoration: none;
 }
 .video img,
 .video-lecteur {
@@ -365,7 +450,7 @@
   width: 4.5rem;
   height: 4.5rem;
   border-radius: 50%;
-  background: var(--accent);
+  background: var(--bouton);
   translate: -50% -50%;
   transition: background-color var(--transition);
 }
@@ -381,10 +466,10 @@
   translate: -40% -50%;
 }
 .video:hover::before {
-  background: var(--accent-survol);
+  background: var(--bouton-survol);
 }
 .video-ouverte {
-  text-decoration: underline;
+  color: var(--accent);
 }
 
 /* Curseur du régime moteur (src/scripts/regime.ts) */
@@ -472,14 +557,14 @@
   padding: 0.5rem 1.5rem;
   border: 0;
   border-radius: var(--arrondi-petit);
-  background: var(--accent);
+  background: var(--bouton);
   color: #fff;
   font: inherit;
   font-weight: 600;
   cursor: pointer;
 }
 .visionneuse button:hover {
-  background: var(--accent-survol);
+  background: var(--bouton-survol);
 }
 .visionneuse img {
   width: 100%;

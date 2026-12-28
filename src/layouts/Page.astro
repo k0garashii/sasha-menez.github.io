@@ -28,6 +28,12 @@ const locales = { fr: "fr_FR", en: "en_US" };
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{titre}</title>
+    {/* Thème choisi, appliqué avant le premier affichage pour éviter un éclair. Sombre par défaut. */}
+    <script is:inline>
+      try {
+        if (localStorage.getItem("theme") === "clair") document.documentElement.dataset.theme = "clair";
+      } catch {}
+    </script>
     <meta name="description" content={description} />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/icone-192.png" type="image/png" sizes="192x192" />
@@ -40,6 +46,7 @@ const locales = { fr: "fr_FR", en: "en_US" };
           <link rel="canonical" href={ici} />
           <link rel="alternate" hreflang={langue} href={ici} />
           <link rel="alternate" hreflang={autre} href={absolue(autreAdresse)} />
+          <link rel="alternate" hreflang="x-default" href={langue === "en" ? ici : absolue(autreAdresse)} />
           <meta property="og:type" content="website" />
           <meta property="og:site_name" content="Sasha Menez" />
           <meta property="og:title" content={titre} />

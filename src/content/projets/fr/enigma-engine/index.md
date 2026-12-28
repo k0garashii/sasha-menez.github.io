@@ -68,29 +68,29 @@ Client / serveur ENet avec paquets sérialisés pour synchroniser position et ro
 
 Chaque partie du moteur a sa propre page. La pastille indique s'il s'agit de mon travail ou d'une brique commune.
 
-- **[Physique](/projets/enigma-engine/physique/)**\
+- **[Physique](/fr/projets/enigma-engine/physique/)**\
   Intégration de Jolt, Physicalbody, collisions et VehicleController.\
   *Travail personnel*
-- **[Scripting & Hot Reload](/projets/enigma-engine/scripting/)**\
+- **[Scripting & Hot Reload](/fr/projets/enigma-engine/scripting/)**\
   Cycle de vie des scripts, réflexion générée, compilation et rechargement de DLL.\
   *Travail personnel*
-- **[Audio](/projets/enigma-engine/audio/)**\
+- **[Audio](/fr/projets/enigma-engine/audio/)**\
   Audio spatialisé, listeners, emitters et son moteur par couches de régime.\
   *Travail personnel*
-- **[Rendu](/projets/enigma-engine/rendu/)**\
+- **[Rendu](/fr/projets/enigma-engine/rendu/)**\
   RHI maison, deferred PBR, IBL, ombres, SSAO et post-process.\
   *Travail d'équipe*
-- **[Réflexion & Sérialisation](/projets/enigma-engine/serialisation/)**\
+- **[Réflexion & Sérialisation](/fr/projets/enigma-engine/serialisation/)**\
   RTTR, scènes et prefabs en JSON, sauvegarde avant play et restauration.\
   *Travail d'équipe*
-- **[Éditeur & Outils](/projets/enigma-engine/editeur-outils/)**\
+- **[Éditeur & Outils](/fr/projets/enigma-engine/editeur-outils/)**\
   Panneaux ImGui, gizmos, raccourcis, undo / redo et duplication.\
   *Équipe + perso*
-- **[IA : chat et actions](/projets/enigma-engine/ia/)**\
+- **[IA : chat et actions](/fr/projets/enigma-engine/ia/)**\
   Console IA dans l'éditeur, branchée sur un LLM local via Ollama.\
   *En cours*
-- **[Équipe & Bilan](/projets/enigma-engine/equipe-bilan/)**\
+- **[Équipe & Bilan](/fr/projets/enigma-engine/equipe-bilan/)**\
   Organisation, répartition du travail, limites actuelles et suite du projet.\
   *Travail d'équipe*
-- **[Galerie](/projets/enigma-engine/galerie/)**\
+- **[Galerie](/fr/projets/enigma-engine/galerie/)**\
   Captures de l'éditeur, de la démo de course et du rendu.

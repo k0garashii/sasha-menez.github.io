@@ -38,16 +38,16 @@ CMake with presets and FetchContent: the 12 dependencies (Jolt, ImGui, RTTR, Ass
 
 <p class="part">Personal work</p>
 
-- [Physics](/en/projects/enigma-engine/physics/): Jolt integration, Physicalbody, colliders, collisions to scripts, VehicleController
-- [Scripting & hot reload](/en/projects/enigma-engine/scripting/): generated reflection, DLL compilation and reloading
-- [Audio](/en/projects/enigma-engine/audio/): miniaudio system and engine sound from RPM layers
-- [Tools](/en/projects/enigma-engine/editor-tools/) (after the project): UUIDs, undo / redo, duplication
-- [AI](/en/projects/enigma-engine/ai/) (after the project): local AI console
+- [Physics](/projects/enigma-engine/physics/): Jolt integration, Physicalbody, colliders, collisions to scripts, VehicleController
+- [Scripting & hot reload](/projects/enigma-engine/scripting/): generated reflection, DLL compilation and reloading
+- [Audio](/projects/enigma-engine/audio/): miniaudio system and engine sound from RPM layers
+- [Tools](/projects/enigma-engine/editor-tools/) (after the project): UUIDs, undo / redo, duplication
+- [AI](/projects/enigma-engine/ai/) (after the project): local AI console
 
 <p class="part">Team work</p>
 
-- **Eliott Blesz**: [rendering](/en/projects/enigma-engine/rendering/) (OpenGL RHI, shaders, pipeline), [editor](/en/projects/enigma-engine/editor-tools/), resource loaders
-- **Ugo Szemberg**: project architecture, [reflection & serialization](/en/projects/enigma-engine/serialization/), multithreading, debug, CMake build
+- **Eliott Blesz**: [rendering](/projects/enigma-engine/rendering/) (OpenGL RHI, shaders, pipeline), [editor](/projects/enigma-engine/editor-tools/), resource loaders
+- **Ugo Szemberg**: project architecture, [reflection & serialization](/projects/enigma-engine/serialization/), multithreading, debug, CMake build
 - **Shared**: math, input, ENet networking, racing demo (cars, track, menus, cameras)
 
 <p class="surtitre">Honest review</p>

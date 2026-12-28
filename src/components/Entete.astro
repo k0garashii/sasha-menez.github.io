@@ -21,6 +21,22 @@ const ici = Astro.url.pathname;
       <li><a href={a.aPropos} aria-current={ici === a.aPropos ? "page" : undefined}>{t.aPropos}</a></li>
       <li><a href={LIENS.cv}>{t.cv}</a></li>
       <li><a href={autreAdresse} hreflang={autre} lang={autre} aria-label={t.autreLangueLong}>{t.autreLangue}</a></li>
+      {/* Affiché par le script : sans JavaScript, le site reste sombre. */}
+      <li hidden>
+        <button type="button" class="theme" data-clair={t.themeClair} data-sombre={t.themeSombre}>
+          <svg class="soleil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>
+          </svg>
+          <svg class="lune" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"></path>
+          </svg>
+        </button>
+      </li>
     </ul>
   </nav>
 </header>
+
+<script>
+  import "../scripts/theme.ts";
+</script>

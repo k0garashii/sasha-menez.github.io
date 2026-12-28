@@ -3,6 +3,7 @@ import { unified } from "@astrojs/markdown-remark";
 import remarkMath from "remark-math";
 import rehypeKatex from "rehype-katex";
 import images from "./scripts/images.mjs";
+import cartes from "./scripts/cartes.mjs";
 import legendes from "./scripts/legendes.mjs";
 import code from "./scripts/code.mjs";
 import menage from "./scripts/menage.mjs";
@@ -36,13 +37,16 @@ export default defineConfig({
   markdown: {
     // Le code est coloré à la construction, sans JavaScript dans la page.
     syntaxHighlight: { type: "shiki", excludeLangs: ["math", "pseudo"] },
-    shikiConfig: { theme: "github-light-high-contrast" },
+    shikiConfig: {
+      themes: { light: "github-light-high-contrast", dark: "github-dark-high-contrast" },
+      defaultColor: false,
+    },
     processor: unified({
       // Les guillemets et apostrophes des textes doivent rester tels quels.
       smartypants: false,
       remarkPlugins: [remarkMath, videos],
       // KaTeX écrit aussi du MathML, pour les lecteurs d'écran.
-      rehypePlugins: [[rehypeKatex, { strict: "error" }], legendes, images, code],
+      rehypePlugins: [[rehypeKatex, { strict: "error" }], legendes, images, code, cartes],
     }),
   },
 });

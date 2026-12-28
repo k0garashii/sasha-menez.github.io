@@ -48,7 +48,7 @@ const autreProjet = await projetSuivant(projet, langue);
     <MenuProjet projet={projet} langue={langue} titres={headings} />
     {/* Sur mobile, ce bloc remplace le menu de gauche. */}
     <nav class="menu-mobile" aria-label={t.menuProjet}>
-      <p><a href={ADRESSES[langue].accueil}>← {t.accueil}</a></p>
+      <p><a href={ADRESSES[langue].accueil}>{t.accueil}</a></p>
       <details>
         <summary>{t.sommaire}</summary>
         <SommaireProjet projet={projet} langue={langue} titres={headings} />

@@ -4,12 +4,12 @@ import { ADRESSES, TEXTES } from "../i18n";
 
 // Une seule page pour les deux langues : Vercel l'affiche pour toute adresse inconnue.
 const blocs = [
-  { langue: "fr", titre: "Cette page n'existe pas.", texte: "Le lien est peut-être ancien, ou l'adresse mal tapée." },
   { langue: "en", titre: "This page doesn't exist.", texte: "The link may be old, or the address mistyped." },
+  { langue: "fr", titre: "Cette page n'existe pas.", texte: "Le lien est peut-être ancien, ou l'adresse mal tapée." },
 ] as const;
 ---
 
-<Page langue="fr" titre="Page introuvable | Sasha Menez" description={blocs[0].titre} autreAdresse={ADRESSES.en.accueil} masquee>
+<Page langue="en" titre="Page not found | Sasha Menez" description={blocs[0].titre} autreAdresse={ADRESSES.fr.accueil} masquee>
   <main>
     {
       blocs.map(({ langue, titre, texte }, i) => {
@@ -42,13 +42,12 @@ const blocs = [
   ul {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.5rem 1.5rem;
+    gap: 0.5rem;
     margin-top: 1rem;
     padding: 0;
     list-style: none;
   }
   a {
     display: inline-block;
-    padding-block: 0.25rem;
   }
 </style>

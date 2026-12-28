@@ -67,29 +67,29 @@ ENet client / server with serialized packets to sync player position and rotatio
 
 Each part of the engine has its own page. The tag shows whether it is my own work or a shared team effort.
 
-- **[Physics](/en/projects/enigma-engine/physics/)**\
+- **[Physics](/projects/enigma-engine/physics/)**\
   Jolt integration, Physicalbody, collisions and VehicleController.\
   *Personal work*
-- **[Scripting & Hot Reload](/en/projects/enigma-engine/scripting/)**\
+- **[Scripting & Hot Reload](/projects/enigma-engine/scripting/)**\
   Script lifecycle, generated reflection, DLL compilation and reloading.\
   *Personal work*
-- **[Audio](/en/projects/enigma-engine/audio/)**\
+- **[Audio](/projects/enigma-engine/audio/)**\
   Spatial audio, listeners, emitters and engine sound built from RPM layers.\
   *Personal work*
-- **[Rendering](/en/projects/enigma-engine/rendering/)**\
+- **[Rendering](/projects/enigma-engine/rendering/)**\
   Custom RHI, deferred PBR, IBL, shadows, SSAO and post-processing.\
   *Team work*
-- **[Reflection & Serialization](/en/projects/enigma-engine/serialization/)**\
+- **[Reflection & Serialization](/projects/enigma-engine/serialization/)**\
   RTTR, JSON scenes and prefabs, save before play and restore.\
   *Team work*
-- **[Editor & Tools](/en/projects/enigma-engine/editor-tools/)**\
+- **[Editor & Tools](/projects/enigma-engine/editor-tools/)**\
   ImGui panels, gizmos, shortcuts, undo / redo and duplication.\
   *Team + personal*
-- **[AI: chat and actions](/en/projects/enigma-engine/ai/)**\
+- **[AI: chat and actions](/projects/enigma-engine/ai/)**\
   AI console inside the editor, connected to a local LLM through Ollama.\
   *In progress*
-- **[Team & Review](/en/projects/enigma-engine/team-review/)**\
+- **[Team & Review](/projects/enigma-engine/team-review/)**\
   Organization, work split, current limits and what comes next.\
   *Team work*
-- **[Gallery](/en/projects/enigma-engine/gallery/)**\
+- **[Gallery](/projects/enigma-engine/gallery/)**\
   Captures of the editor, the racing demo and the rendering.

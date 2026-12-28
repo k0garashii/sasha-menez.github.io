@@ -58,7 +58,7 @@ const entiere = image && image.width / image.height < 1.4;
   .entiere {
     object-fit: contain;
     object-position: center;
-    background: #fff;
+    background: var(--surface);
   }
 
   .texte {
@@ -75,7 +75,6 @@ const entiere = image && image.width / image.height < 1.4;
   }
   h3 a {
     color: inherit;
-    text-decoration: none;
     outline: none;
   }
   /* Toute la carte est cliquable, avec un seul lien. */

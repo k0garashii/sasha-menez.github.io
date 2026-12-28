@@ -39,16 +39,16 @@ CMake avec presets et FetchContent : les 12 dépendances (Jolt, ImGui, RTTR, Ass
 
 <p class="part">Travail personnel</p>
 
-- [Physique](/projets/enigma-engine/physique/) : intégration de Jolt, Physicalbody, colliders, collisions vers les scripts, VehicleController
-- [Scripting & hot reload](/projets/enigma-engine/scripting/) : réflexion générée, compilation et rechargement de DLL
-- [Audio](/projets/enigma-engine/audio/) : système miniaudio et son moteur par couches de régime
-- [Outils](/projets/enigma-engine/editeur-outils/) (après le projet) : UUID, undo / redo, duplication
-- [IA](/projets/enigma-engine/ia/) (après le projet) : console IA locale
+- [Physique](/fr/projets/enigma-engine/physique/) : intégration de Jolt, Physicalbody, colliders, collisions vers les scripts, VehicleController
+- [Scripting & hot reload](/fr/projets/enigma-engine/scripting/) : réflexion générée, compilation et rechargement de DLL
+- [Audio](/fr/projets/enigma-engine/audio/) : système miniaudio et son moteur par couches de régime
+- [Outils](/fr/projets/enigma-engine/editeur-outils/) (après le projet) : UUID, undo / redo, duplication
+- [IA](/fr/projets/enigma-engine/ia/) (après le projet) : console IA locale
 
 <p class="part">Travail d'équipe</p>
 
-- **Eliott Blesz** : [rendu](/projets/enigma-engine/rendu/) (RHI OpenGL, shaders, pipeline), [éditeur](/projets/enigma-engine/editeur-outils/), loaders de ressources
-- **Ugo Szemberg** : architecture du projet, [réflexion & sérialisation](/projets/enigma-engine/serialisation/), multithreading, debug, build CMake
+- **Eliott Blesz** : [rendu](/fr/projets/enigma-engine/rendu/) (RHI OpenGL, shaders, pipeline), [éditeur](/fr/projets/enigma-engine/editeur-outils/), loaders de ressources
+- **Ugo Szemberg** : architecture du projet, [réflexion & sérialisation](/fr/projets/enigma-engine/serialisation/), multithreading, debug, build CMake
 - **En commun** : maths, entrées, réseau ENet, démo de course (voitures, circuit, menus, caméras)
 
 <p class="surtitre">Bilan honnête</p>

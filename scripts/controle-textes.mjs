@@ -70,8 +70,8 @@ const EN_LIGNE = new Set(["span", "strong", "em", "code", "a", "small", "label"]
 const parAncienLien = new Map(PROJETS.map((p) => [nomFichier(p.source), p.cle]));
 const parNouveauLien = new Map(
   PROJETS.flatMap((p) => [
-    [`/projets/${p.fr}/`.replace("/index/", "/"), `fr:${p.cle}`],
-    [`/en/projects/${p.en}/`.replace("/index/", "/"), `en:${p.cle}`],
+    [`/fr/projets/${p.fr}/`.replace("/index/", "/"), `fr:${p.cle}`],
+    [`/projects/${p.en}/`.replace("/index/", "/"), `en:${p.cle}`],
   ]),
 );
 function lien(href, langue, ancien) {
@@ -197,7 +197,7 @@ function lirePage(adresse) {
   const fichier = path.join(RACINE, "dist", adresse, "index.html");
   return fs.existsSync(fichier) ? analyser(fs.readFileSync(fichier, "utf8")) : undefined;
 }
-const adresseDe = (projet, langue) => (langue === "fr" ? "projets/" : "en/projects/") + projet[langue].replace(/\/index$/, "");
+const adresseDe = (projet, langue) => (langue === "fr" ? "fr/projets/" : "projects/") + projet[langue].replace(/\/index$/, "");
 const partie = (racine, nom) => chercher(racine, (n) => nom in n.attrs)[0];
 
 function lireMd(fichier) {
@@ -324,11 +324,11 @@ for (const langue of ["fr", "en"]) {
       visible(partie(construite, "data-tete"), [meta.titre, meta.part, meta.surtitre, meta.chapo, meta.duree, meta.equipe, ...(meta.etiquettes ?? []), ...(meta.technos ?? [])], "l'en-tête");
       verifier("onglet", meta.titreOnglet, texteNet(chercher(construite, (n) => n.tag === "title")[0]));
       if (projet.carte) {
-        const accueilConstruit = lirePage(langue === "fr" ? "" : "en");
+        const accueilConstruit = lirePage(langue === "fr" ? "fr" : "");
         // La description n'est plus sur les cartes (décision de Sasha) : elle reste dans la liste des projets.
         visible(accueilConstruit, [meta.titreCarte], "l'accueil");
         if (!chercher(accueilConstruit, (n) => n.tag === "img" && n.attrs.alt === meta.imageAlt).length) problemes.push("image de carte absente de l'accueil");
-        visible(lirePage(langue === "fr" ? "projets" : "en/projects"), [meta.titreCarte, meta.resume], "la liste des projets");
+        visible(lirePage(langue === "fr" ? "fr/projets" : "projects"), [meta.titreCarte, meta.resume], "la liste des projets");
       }
     }
     const b = sansCorrections(jetons([contenu], { ancien: false, langue, projet }), projet, langue, problemes);
@@ -365,7 +365,7 @@ for (const langue of ["fr", "en"]) {
   const sansNiveau = (l) => l.filter((x) => !/^⟦h\d⟧$/.test(x));
   for (const n of chercher(blocs[0], () => true)) n.enfants = n.enfants.filter((e) => !e.attrs || (!attributs(e, "about-title") && !classe(e, "about-actions")));
   const a = sansNiveau(jetons(blocs, { ancien: true, langue, projet: {} }));
-  const contenu = site ? partie(lirePage(langue === "fr" ? "a-propos" : "en/about"), "data-corps") : markdown(corps);
+  const contenu = site ? partie(lirePage(langue === "fr" ? "fr/a-propos" : "about"), "data-corps") : markdown(corps);
   const b = sansNiveau(jetons([contenu], { ancien: false, langue, projet: {} }));
   const problemes = differences(a, b).map(ecrire);
   if (meta.titrePage !== titre) problemes.push(`titrePage : attendu « ${titre} », trouvé « ${meta.titrePage} »`);

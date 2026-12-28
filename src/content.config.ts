@@ -52,6 +52,7 @@ const pages = defineCollection({
     description: z.string().optional(),
     ordre: z.number().optional(),
     sousTitre: z.string().optional(),
+    aussi: z.string().optional(),
     photoAlt: z.string().optional(),
     boutonCv: z.string().optional(),
     parcours: z.array(z.object({ date: z.string(), texte: z.string() })).default([]),

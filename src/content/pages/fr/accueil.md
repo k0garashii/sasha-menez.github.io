@@ -2,6 +2,7 @@
 cle: "accueil"
 titre: "Salut, moi c'est Sasha !"
 sousTitre: "Élève ingénieur en programmation à ISART Digital."
+aussi: "pianiste de temps à autre, amoureux de sport, voyageur et joueur de jeux vidéo"
 titreOnglet: "Sasha Menez | Portfolio"
 description: "Portfolio de Sasha Menez: projets en maths, physique, programmation, IA et simulations."
 photoAlt: "Portrait de Sasha Menez"
@@ -15,6 +16,5 @@ parcours:
     texte: "Classe préparatoire intégrée, ISART Digital"
 ---
 
-- Moteurs de jeu, simulation physique et IA, en C++ et C#
 - Stage de recherche au Danemark (SDU), de février à juin 2027
 - **Je cherche une alternance de 2 ans à partir d'août 2027**

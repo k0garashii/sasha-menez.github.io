@@ -1,6 +1,6 @@
 ---
-import Projet from "../../../layouts/Projet.astro";
-import { chemin, pagesProjet } from "../../../projets";
+import Projet from "../../layouts/Projet.astro";
+import { chemin, pagesProjet } from "../../projets";
 
 export async function getStaticPaths() {
   return (await pagesProjet("en")).map((projet) => ({ params: { chemin: chemin(projet) }, props: { projet } }));
