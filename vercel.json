@@ -25,12 +25,12 @@
     {"source": "/html/Collision3D/collision3D.html", "destination": "/fr/projets/", "permanent": true},
     {"source": "/html/ProceduralGeneration/procedural_generation.html", "destination": "/fr/projets/", "permanent": true},
     {"source": "/html/TowerDefense/tower_defense.html", "destination": "/fr/projets/", "permanent": true},
-    {"source": "/projets", "destination": "/fr/projets/", "permanent": true},
-    {"source": "/projets/:chemin*", "destination": "/fr/projets/:chemin*/", "permanent": true},
-    {"source": "/a-propos", "destination": "/fr/a-propos/", "permanent": true},
-    {"source": "/en", "destination": "/", "permanent": true},
-    {"source": "/en/about", "destination": "/about/", "permanent": true},
-    {"source": "/en/projects", "destination": "/projects/", "permanent": true},
-    {"source": "/en/projects/:chemin*", "destination": "/projects/:chemin*/", "permanent": true}
+    {"source": "/projets/", "destination": "/fr/projets/", "permanent": true},
+    {"source": "/projets/:chemin+/", "destination": "/fr/projets/:chemin+/", "permanent": true},
+    {"source": "/a-propos/", "destination": "/fr/a-propos/", "permanent": true},
+    {"source": "/en/", "destination": "/", "permanent": true},
+    {"source": "/en/about/", "destination": "/about/", "permanent": true},
+    {"source": "/en/projects/", "destination": "/projects/", "permanent": true},
+    {"source": "/en/projects/:chemin+/", "destination": "/projects/:chemin+/", "permanent": true}
   ]
 }
